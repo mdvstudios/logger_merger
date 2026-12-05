@@ -175,7 +175,8 @@ for (acq_name, group_label), sig_list in signals_by_group.items():
         comment=group_label
     )
 
-final_mdf.save(output_path, overwrite=True)
+#il comando compression=2 serve per aggiunge la compressio che non mi ricordo come si chiama
+final_mdf.save(output_path, compression=2, overwrite=True)
 final_mdf.close()
 
 print(f"Fatto! File salvato in: {output_path}")
