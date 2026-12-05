@@ -1,17 +1,16 @@
 import os
 import re
-import glob
 import subprocess
 import numpy as np
 import tkinter as tk
-from tkinter import filedialog
+from tkinter import filedialog, simpledialog, messagebox
 from asammdf import MDF, Signal
 
 root = tk.Tk()
 root.withdraw()
 root.attributes("-topmost", True)
 
-#seleziona 1 o più file log
+#seleziona 1 o molteplici file di log 
 selected_files = filedialog.askopenfilenames(
     title="Seleziona uno o più file MF4 grezzi",
     filetypes=[("MDF4 files", "*.mf4"), ("All files", "*.*")]
@@ -21,33 +20,60 @@ if not selected_files:
     exit()
 
 folder_path = os.path.dirname(selected_files[0])
+script_dir = os.path.dirname(os.path.abspath(__file__))
 
-# seleziona il file can1.dbc
-dbc_can1 = filedialog.askopenfilename(
-    title="Seleziona il file DBC per CAN 1",
-    filetypes=[("DBC files", "*.dbc"), ("All files", "*.*")]
+#controlla se nella sottocartella oppure in quella dei log sono presenti i file .dbc
+dbc_folder_script = os.path.join(script_dir, "dbc")
+dbc_folder_logs = os.path.join(folder_path, "dbc")
+
+if os.path.isdir(dbc_folder_script):
+    dbc_dir = dbc_folder_script
+elif os.path.isdir(dbc_folder_logs):
+    dbc_dir = dbc_folder_logs
+else:
+    messagebox.showerror(
+        "Cartella DBC mancante",
+        f"Sottocartella 'dbc' non trovata né in:\n{script_dir}\nné in:\n{folder_path}"
+    )
+    exit()
+
+dbc_can1 = os.path.join(dbc_dir, "can1.dbc")
+dbc_can2 = os.path.join(dbc_dir, "can2.dbc")
+
+missing_dbcs = [p for p in (dbc_can1, dbc_can2) if not os.path.isfile(p)]
+if missing_dbcs:
+    messagebox.showerror(
+        "File DBC mancanti",
+        "Impossibile trovare i seguenti file nella cartella 'dbc':\n\n" + "\n".join(missing_dbcs)
+    )
+    exit()
+
+print(f"DBC caricati automaticamente da: {dbc_dir}")
+
+#scegli il nome del file di output
+user_filename = simpledialog.askstring(
+    "Nome file di output",
+    "Inserisci il nome del file .mf4 da generare:",
+    initialvalue="bus_logged.mf4",
+    parent=root
 )
-if not dbc_can1:
+
+if not user_filename or not user_filename.strip():
     print("Operazione annullata.")
     exit()
 
-# seleziona il file can2.dbc
-dbc_can2 = filedialog.askopenfilename(
-    title="Seleziona il file DBC per CAN 2",
-    filetypes=[("DBC files", "*.dbc"), ("All files", "*.*")]
-)
-if not dbc_can2:
-    print("Operazione annullata.")
-    exit()
+output_filename = user_filename.strip()
+if not output_filename.lower().endswith(".mf4"):
+    output_filename += ".mf4"
 
-# serve per estrarre la data così non segue l'ordine alfabetico ma quello cronologico
+output_path = os.path.join(folder_path, output_filename)
+
+#estrae la data in modo da fare il merge in base all'ordine cronologico dei nomi 
 def estrai_timestamp_nome(filepath):
     name = os.path.basename(filepath)
     match = re.search(r"(\d{4}-\d{2}-\d{2}_\d{2}-\d{2}-\d{2})", name)
     return (0, match.group(1), name) if match else (1, name, name)
 
-output_filename = "bus-logged.mf4"
-output_path = os.path.join(folder_path, output_filename)
 files = sorted(
     [f for f in selected_files if os.path.basename(f) != output_filename],
     key=estrai_timestamp_nome
@@ -57,7 +83,7 @@ if not files:
     print("Nessun file .mf4 valido selezionato.")
     exit()
 
-print(f"Trovati {len(files)} file. Avvio decodifica")
+print(f"Trovati {len(files)} file. Avvio decodifica e riallineamento...")
 
 database_files = {
     "CAN": [
@@ -85,7 +111,6 @@ for i, f in enumerate(files):
         acq_name = getattr(cg, "acq_name", "") or ""
         comment = getattr(cg, "comment", "") or ""
         
-        # Ricava l'etichetta completa del gruppo (es. "CAN1 - message StatusWordRR 0x...")
         group_label = comment.strip() or acq_name.strip() or f"Group_{grp_idx}"
 
         for ch_idx, ch in enumerate(grp.channels):
@@ -182,6 +207,7 @@ for (acq_name, group_label), sig_list in signals_by_group.items():
         comment=group_label
     )
 
+#aggiunge la compressione che non mi riscordo come si chiama
 final_mdf.save(output_path, compression=2, overwrite=True)
 final_mdf.close()
 
