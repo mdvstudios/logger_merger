@@ -1,4 +1,5 @@
 import os
+import re
 import glob
 import subprocess
 import numpy as np
@@ -10,22 +11,22 @@ root = tk.Tk()
 root.withdraw()
 root.attributes("-topmost", True)
 
-#seleziona la cartella in cui si trovano i file di log
+#seleziona la cartella con i file di log
 folder_path = filedialog.askdirectory(title="Seleziona la cartella con i file MF4 grezzi")
 if not folder_path:
     print("Operazione annullata.")
     exit()
 
-#selezione il can1.dbc
+#seleziona il file can1.dbc
 dbc_can1 = filedialog.askopenfilename(
-    title="Seleziona il file DBC per CAN 1",
+    title="2/3 - Seleziona il file DBC per CAN 1",
     filetypes=[("DBC files", "*.dbc"), ("All files", "*.*")]
 )
 if not dbc_can1:
     print("Operazione annullata.")
     exit()
 
-#selezione il file can2.dbc
+#seleziona il file can2.dbc
 dbc_can2 = filedialog.askopenfilename(
     title="3/3 - Seleziona il file DBC per CAN 2",
     filetypes=[("DBC files", "*.dbc"), ("All files", "*.*")]
@@ -34,8 +35,14 @@ if not dbc_can2:
     print("Operazione annullata.")
     exit()
 
-files = sorted(glob.glob(os.path.join(folder_path, "*.mf4")))
-output_filename = "bus-logged.mf4"
+#serve per estrarre la data sodi non segue l'ordine alfabetico ma quello cronologico
+def estrai_timestamp_nome(filepath):
+    name = os.path.basename(filepath)
+    match = re.search(r"(\d{4}-\d{2}-\d{2}_\d{2}-\d{2}-\d{2})", name)
+    return (0, match.group(1), name) if match else (1, name, name)
+
+files = sorted(glob.glob(os.path.join(folder_path, "*.mf4")), key=estrai_timestamp_nome)
+output_filename = "sessione_completa_can1_can2.mf4"
 output_path = os.path.join(folder_path, output_filename)
 files = [f for f in files if os.path.basename(f) != output_filename]
 
@@ -110,7 +117,7 @@ for i, f in enumerate(files):
     decoded_mdf.close()
 
     if not file_signals:
-        print(f" Nessun segnale estratto da {os.path.basename(f)}.")
+        print(f"  -> Nessun segnale estratto da {os.path.basename(f)}.")
         continue
 
     file_duration = file_max_ts - file_min_ts
@@ -171,7 +178,7 @@ for (acq_name, group_label), sig_list in signals_by_group.items():
 final_mdf.save(output_path, overwrite=True)
 final_mdf.close()
 
-print(f"File salvato in: {output_path}")
+print(f"Fatto! File salvato in: {output_path}")
 if os.name == "nt":
     os.startfile(folder_path)
 else:
