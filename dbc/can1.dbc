@@ -1,0 +1,298 @@
+VERSION ""
+
+
+NS_ : 
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	CAT_DEF_
+	CAT_
+	FILTER
+	BA_DEF_DEF_
+	EV_DATA_
+	ENVVAR_DATA_
+	SGTYPE_
+	SGTYPE_VAL_
+	BA_DEF_SGTYPE_
+	BA_SGTYPE_
+	SIG_TYPE_REF_
+	VAL_TABLE_
+	SIG_GROUP_
+	SIG_VALTYPE_
+	SIGTYPE_VALTYPE_
+	BO_TX_BU_
+	BA_DEF_REL_
+	BA_REL_
+	BA_DEF_DEF_REL_
+	BU_SG_REL_
+	BU_EV_REL_
+	BU_BO_REL_
+	SG_MUL_VAL_
+
+BS_:
+
+BU_: TCU MCU AMK_FL AMK_FR AMK_RL AMK_RR EMB
+
+BO_ 288 StatusWordFR: 2 AMK_FR
+ SG_ reserved : 0|8@1+ (1,0) [0|0] ""  VECTOR_XXX
+ SG_ system_ready_fr : 8|1@1+ (1,0) [0|0] ""  MCU
+ SG_ error_fr : 9|1@1+ (1,0) [0|0] ""  MCU
+ SG_ warning_fr : 10|1@1+ (1,0) [0|0] ""  MCU
+ SG_ quit_dc_on_fr : 11|1@1+ (1,0) [0|0] ""  MCU
+ SG_ dc_on_fr : 12|1@1+ (1,0) [0|0] ""  MCU
+ SG_ quit_inverter_on_fr : 13|1@1+ (1,0) [0|0] ""  MCU
+ SG_ inverter_on_fr : 14|1@1+ (1,0) [0|0] ""  MCU
+ SG_ derating_fr : 15|1@1+ (1,0) [0|0] ""  MCU
+
+BO_ 256 ErrorsFR: 8 AMK_FR
+ SG_ diagnostic_number_fr : 0|16@1+ (1,0) [0|0] ""  MCU
+ SG_ error_info_1_fr : 16|16@1+ (1,0) [0|0] ""  MCU
+ SG_ error_info_2_fr : 32|16@1+ (1,0) [0|0] ""  MCU
+ SG_ error_info_3_fr : 48|16@1+ (1,0) [0|0] ""  MCU
+
+BO_ 320 ActualValuesFR: 8 AMK_FR
+ SG_ actual_speed_fr : 0|16@1- (1,0) [0|0] " rpm"  MCU, EMB
+ SG_ actual_torque_fr : 16|16@1- (0.1,0) [0|0] "%"  MCU
+ SG_ iq_torque_fr : 32|16@1- (1,0) [0|0] " raw"  MCU
+ SG_ id_magn_fr : 48|16@1- (1,0) [0|0] " raw"  MCU
+
+BO_ 328 ActualValues2FR: 8 AMK_FR
+ SG_ isq_fr : 0|32@1- (1,0) [0|0] " unknown"  MCU
+ SG_ isd_fr : 32|32@1- (1,0) [0|0] " unknown"  MCU
+
+BO_ 336 ActualValues3FR: 8 AMK_FR
+ SG_ actual_power_fr : 0|32@1- (1,0) [0|0] " W"  MCU
+ SG_ kt_fr : 32|32@1+ (0.001,0) [0|0] " Nm/A"  MCU
+
+BO_ 352 ActualValues4FR: 8 AMK_FR
+ SG_ motor_temp_fr : 0|16@1- (0.1,0) [0|0] " C"  MCU
+ SG_ inverter_temp_fr : 16|16@1- (0.1,0) [0|0] " C"  MCU
+ SG_ igbt_temp_fr : 32|16@1- (0.1,0) [0|0] " C"  MCU
+ SG_ dc_voltage_fr : 48|16@1+ (1,0) [0|0] " V"  MCU
+
+BO_ 368 ActualValues5FR: 8 AMK_FR
+ SG_ converter_peak_current_fr : 0|32@1+ (0.001,0) [0|0] " A"  MCU
+ SG_ nominal_torque_fr : 32|16@1+ (0.1,0) [0|0] " Nm"  MCU
+
+BO_ 144 ControlWordFR: 2 MCU
+ SG_ reserved_low_fr : 0|8@1+ (1,0) [0|0] ""  AMK_FR
+ SG_ set_inverter_on_fr : 8|1@1+ (1,0) [0|0] ""  AMK_FR
+ SG_ set_dc_on_fr : 9|1@1+ (1,0) [0|0] ""  AMK_FR
+ SG_ set_enable_fr : 10|1@1+ (1,0) [0|0] ""  AMK_FR
+ SG_ set_error_reset_fr : 11|1@1+ (1,0) [0|0] ""  AMK_FR
+ SG_ reserved_high_fr : 12|4@1+ (1,0) [0|0] ""  AMK_FR
+
+BO_ 304 SetpointsFR: 6 MCU
+ SG_ speed_setpoint_fr : 0|16@1- (1,0) [0|0] " rpm"  AMK_FR
+ SG_ positive_torque_lim_fr : 16|16@1- (0.1,0) [0|0] "%"  AMK_FR
+ SG_ negative_torque_lim_fr : 32|16@1- (0.1,0) [0|0] "%"  AMK_FR
+
+BO_ 289 StatusWordFL: 2 AMK_FL
+ SG_ reserved : 0|8@1+ (1,0) [0|0] ""  VECTOR_XXX
+ SG_ system_ready_fl : 8|1@1+ (1,0) [0|0] ""  MCU
+ SG_ error_fl : 9|1@1+ (1,0) [0|0] ""  MCU
+ SG_ warning_fl : 10|1@1+ (1,0) [0|0] ""  MCU
+ SG_ quit_dc_on_fl : 11|1@1+ (1,0) [0|0] ""  MCU
+ SG_ dc_on_fl : 12|1@1+ (1,0) [0|0] ""  MCU
+ SG_ quit_inverter_on_fl : 13|1@1+ (1,0) [0|0] ""  MCU
+ SG_ inverter_on_fl : 14|1@1+ (1,0) [0|0] ""  MCU
+ SG_ derating_fl : 15|1@1+ (1,0) [0|0] ""  MCU
+
+BO_ 257 ErrorsFL: 8 AMK_FL
+ SG_ diagnostic_number_fl : 0|16@1+ (1,0) [0|0] ""  MCU
+ SG_ error_info_1_fl : 16|16@1+ (1,0) [0|0] ""  MCU
+ SG_ error_info_2_fl : 32|16@1+ (1,0) [0|0] ""  MCU
+ SG_ error_info_3_fl : 48|16@1+ (1,0) [0|0] ""  MCU
+
+BO_ 321 ActualValuesFL: 8 AMK_FL
+ SG_ actual_speed_fl : 0|16@1- (1,0) [0|0] " rpm"  MCU, EMB
+ SG_ actual_torque_fl : 16|16@1- (0.1,0) [0|0] "%"  MCU
+ SG_ iq_torque_fl : 32|16@1- (1,0) [0|0] " raw"  MCU
+ SG_ id_magn_fl : 48|16@1- (1,0) [0|0] " raw"  MCU
+
+BO_ 329 ActualValues2FL: 8 AMK_FL
+ SG_ isq_fl : 0|32@1- (1,0) [0|0] " unknown"  MCU
+ SG_ isd_fl : 32|32@1- (1,0) [0|0] " unknown"  MCU
+
+BO_ 337 ActualValues3FL: 8 AMK_FL
+ SG_ actual_power_fl : 0|32@1- (1,0) [0|0] " W"  MCU
+ SG_ kt_fl : 32|32@1+ (0.001,0) [0|0] " Nm/A"  MCU
+
+BO_ 353 ActualValues4FL: 8 AMK_FL
+ SG_ motor_temp_fl : 0|16@1- (0.1,0) [0|0] " C"  MCU
+ SG_ inverter_temp_fl : 16|16@1- (0.1,0) [0|0] " C"  MCU
+ SG_ igbt_temp_fl : 32|16@1- (0.1,0) [0|0] " C"  MCU
+ SG_ dc_voltage_fl : 48|16@1+ (1,0) [0|0] " V"  MCU
+
+BO_ 369 ActualValues5FL: 8 AMK_FL
+ SG_ converter_peak_current_fl : 0|32@1+ (0.001,0) [0|0] " A"  MCU
+ SG_ nominal_torque_fl : 32|16@1+ (0.1,0) [0|0] " Nm"  MCU
+
+BO_ 145 ControlWordFL: 2 MCU
+ SG_ reserved_low_fl : 0|8@1+ (1,0) [0|0] ""  AMK_FR
+ SG_ set_inverter_on_fl : 8|1@1+ (1,0) [0|0] ""  AMK_FL
+ SG_ set_dc_on_fl : 9|1@1+ (1,0) [0|0] ""  AMK_FL
+ SG_ set_enable_fl : 10|1@1+ (1,0) [0|0] ""  AMK_FL
+ SG_ set_error_reset_fl : 11|1@1+ (1,0) [0|0] ""  AMK_FL
+ SG_ reserved_high_fl : 12|4@1+ (1,0) [0|0] ""  AMK_FR
+
+BO_ 305 SetpointsFL: 6 MCU
+ SG_ speed_setpoint_fl : 0|16@1- (1,0) [0|0] " rpm"  AMK_FL
+ SG_ positive_torque_lim_fl : 16|16@1- (0.1,0) [0|0] "%"  AMK_FL
+ SG_ negative_torque_lim_fl : 32|16@1- (0.1,0) [0|0] "%"  AMK_FL
+
+BO_ 290 StatusWordRL: 2 AMK_RL
+ SG_ reserved : 0|8@1+ (1,0) [0|0] ""  MCU
+ SG_ system_ready_rl : 8|1@1+ (1,0) [0|0] ""  MCU
+ SG_ error_rl : 9|1@1+ (1,0) [0|0] ""  MCU
+ SG_ warning_rl : 10|1@1+ (1,0) [0|0] ""  MCU
+ SG_ quit_dc_on_rl : 11|1@1+ (1,0) [0|0] ""  MCU
+ SG_ dc_on_rl : 12|1@1+ (1,0) [0|0] ""  MCU
+ SG_ quit_inverter_on_rl : 13|1@1+ (1,0) [0|0] ""  MCU
+ SG_ inverter_on_rl : 14|1@1+ (1,0) [0|0] ""  MCU
+ SG_ derating_rl : 15|1@1+ (1,0) [0|0] ""  MCU
+
+BO_ 258 ErrorsRL: 8 AMK_RL
+ SG_ diagnostic_number_rl : 0|16@1+ (1,0) [0|0] ""  MCU
+ SG_ error_info_1_rl : 16|16@1+ (1,0) [0|0] ""  MCU
+ SG_ error_info_2_rl : 32|16@1+ (1,0) [0|0] ""  MCU
+ SG_ error_info_3_rl : 48|16@1+ (1,0) [0|0] ""  MCU
+
+BO_ 322 ActualValuesRL: 8 AMK_RL
+ SG_ actual_speed_rl : 0|16@1- (1,0) [0|0] " rpm"  MCU, EMB
+ SG_ actual_torque_rl : 16|16@1- (0.1,0) [0|0] "%"  MCU
+ SG_ iq_torque_rl : 32|16@1- (1,0) [0|0] " raw"  MCU
+ SG_ id_magn_rl : 48|16@1- (1,0) [0|0] " raw"  MCU
+
+BO_ 330 ActualValues2RL: 8 AMK_RL
+ SG_ isq_rl : 0|32@1- (1,0) [0|0] " unknown"  MCU
+ SG_ isd_rl : 32|32@1- (1,0) [0|0] " unknown"  MCU
+
+BO_ 338 ActualValues3RL: 8 AMK_RL
+ SG_ actual_power_rl : 0|32@1- (1,0) [0|0] " W"  MCU
+ SG_ kt_rl : 32|32@1+ (0.001,0) [0|0] " Nm/A"  MCU
+
+BO_ 354 ActualValues4RL: 8 AMK_RL
+ SG_ motor_temp_rl : 0|16@1- (0.1,0) [0|0] " C"  MCU
+ SG_ inverter_temp_rl : 16|16@1- (0.1,0) [0|0] " C"  MCU
+ SG_ igbt_temp_rl : 32|16@1- (0.1,0) [0|0] " C"  MCU
+ SG_ dc_voltage_rl : 48|16@1+ (1,0) [0|0] " V"  MCU
+
+BO_ 370 ActualValues5RL: 8 AMK_RL
+ SG_ converter_peak_current_rl : 0|32@1+ (0.001,0) [0|0] " A"  MCU
+ SG_ nominal_torque_rl : 32|16@1+ (0.1,0) [0|0] " Nm"  MCU
+
+BO_ 146 ControlWordRL: 2 MCU
+ SG_ reserved_low_rl : 0|8@1+ (1,0) [0|0] ""  AMK_RL
+ SG_ set_inverter_on_rl : 8|1@1+ (1,0) [0|0] ""  AMK_RL
+ SG_ set_dc_on_rl : 9|1@1+ (1,0) [0|0] ""  AMK_RL
+ SG_ set_enable_rl : 10|1@1+ (1,0) [0|0] ""  AMK_RL
+ SG_ set_error_reset_rl : 11|1@1+ (1,0) [0|0] ""  AMK_RL
+ SG_ reserved_high_rl : 12|4@1+ (1,0) [0|0] ""  AMK_RL
+
+BO_ 306 SetpointsRL: 6 MCU
+ SG_ speed_setpoint_rl : 0|16@1- (1,0) [0|0] " rpm"  AMK_RL
+ SG_ positive_torque_lim_rl : 16|16@1- (0.1,0) [0|0] "%"  AMK_RL
+ SG_ negative_torque_lim_rl : 32|16@1- (0.1,0) [0|0] "%"  AMK_RL
+
+BO_ 291 StatusWordRR: 2 AMK_RR
+ SG_ reserved : 0|8@1+ (1,0) [0|0] ""  MCU
+ SG_ system_ready_rr : 8|1@1+ (1,0) [0|0] ""  MCU
+ SG_ error_rr : 9|1@1+ (1,0) [0|0] ""  MCU
+ SG_ warning_rr : 10|1@1+ (1,0) [0|0] ""  MCU
+ SG_ quit_dc_on_rr : 11|1@1+ (1,0) [0|0] ""  MCU
+ SG_ dc_on_rr : 12|1@1+ (1,0) [0|0] ""  MCU
+ SG_ quit_inverter_on_rr : 13|1@1+ (1,0) [0|0] ""  MCU
+ SG_ inverter_on_rr : 14|1@1+ (1,0) [0|0] ""  MCU
+ SG_ derating_rr : 15|1@1+ (1,0) [0|0] ""  MCU
+
+BO_ 259 ErrorsRR: 8 AMK_RR
+ SG_ diagnostic_number_rr : 0|16@1+ (1,0) [0|0] ""  MCU
+ SG_ error_info_1_rr : 16|16@1+ (1,0) [0|0] ""  MCU
+ SG_ error_info_2_rr : 32|16@1+ (1,0) [0|0] ""  MCU
+ SG_ error_info_3_rr : 48|16@1+ (1,0) [0|0] ""  MCU
+
+BO_ 323 ActualValuesRR: 8 AMK_RR
+ SG_ actual_speed_rr : 0|16@1- (1,0) [0|0] " rpm"  MCU, EMB
+ SG_ actual_torque_rr : 16|16@1- (0.1,0) [0|0] "%"  MCU
+ SG_ iq_torque_rr : 32|16@1- (1,0) [0|0] " raw"  MCU
+ SG_ id_magn_rr : 48|16@1- (1,0) [0|0] " raw"  MCU
+
+BO_ 331 ActualValues2RR: 8 AMK_RR
+ SG_ isq_rr : 0|32@1- (1,0) [0|0] " unknown"  MCU
+ SG_ isd_rr : 32|32@1- (1,0) [0|0] " unknown"  MCU
+
+BO_ 339 ActualValues3RR: 8 AMK_RR
+ SG_ actual_power_rr : 0|32@1- (1,0) [0|0] " W"  MCU
+ SG_ kt_rr : 32|32@1+ (0.001,0) [0|0] " Nm/A"  MCU
+
+BO_ 355 ActualValues4RR: 8 AMK_RR
+ SG_ motor_temp_rr : 0|16@1- (0.1,0) [0|0] " C"  MCU
+ SG_ inverter_temp_rr : 16|16@1- (0.1,0) [0|0] " C"  MCU
+ SG_ igbt_temp_rr : 32|16@1- (0.1,0) [0|0] " C"  MCU
+ SG_ dc_voltage_rr : 48|16@1+ (1,0) [0|0] " V"  MCU
+
+BO_ 371 ActualValues5RR: 8 AMK_RR
+ SG_ converter_peak_current_rr : 0|32@1+ (0.001,0) [0|0] " A"  MCU
+ SG_ nominal_torque_rr : 32|16@1+ (0.1,0) [0|0] " Nm"  MCU
+
+BO_ 147 ControlWordRR: 2 MCU
+ SG_ reserved_low_rr : 0|8@1+ (1,0) [0|0] ""  AMK_RR
+ SG_ set_inverter_on_rr : 8|1@1+ (1,0) [0|0] ""  AMK_RR
+ SG_ set_dc_on_rr : 9|1@1+ (1,0) [0|0] ""  AMK_RR
+ SG_ set_enable_rr : 10|1@1+ (1,0) [0|0] ""  AMK_RR
+ SG_ set_error_reset_rr : 11|1@1+ (1,0) [0|0] ""  AMK_RR
+ SG_ reserved_high_rr : 12|4@1+ (1,0) [0|0] ""  AMK_RR
+
+BO_ 307 SetpointsRR: 6 MCU
+ SG_ speed_setpoint_rr : 0|16@1- (1,0) [0|0] " rpm"  AMK_RR
+ SG_ positive_torque_lim_rr : 16|16@1- (0.1,0) [0|0] "%"  AMK_RR
+ SG_ negative_torque_lim_rr : 32|16@1- (0.1,0) [0|0] "%"  AMK_RR
+
+BO_ 1000 EmbeddedAlive: 1 EMB
+ SG_ alive : 0|1@1+ (1,0) [0|0] ""  MCU
+
+BO_ 1001 SetpointSendCnt: 1 MCU
+ SG_ cnt : 0|8@1+ (1,0) [0|255] ""  TCU
+
+BA_DEF_ BO_  "GenMsgCycleTime" INT 0 65535;
+
+BA_ "GenMsgCycleTime" BO_ 144 50;
+BA_ "GenMsgCycleTime" BO_ 145 50;
+BA_ "GenMsgCycleTime" BO_ 146 50;
+BA_ "GenMsgCycleTime" BO_ 147 50;
+BA_ "GenMsgCycleTime" BO_ 256 100;
+BA_ "GenMsgCycleTime" BO_ 257 100;
+BA_ "GenMsgCycleTime" BO_ 258 100;
+BA_ "GenMsgCycleTime" BO_ 259 100;
+BA_ "GenMsgCycleTime" BO_ 288 100;
+BA_ "GenMsgCycleTime" BO_ 289 100;
+BA_ "GenMsgCycleTime" BO_ 290 100;
+BA_ "GenMsgCycleTime" BO_ 291 100;
+BA_ "GenMsgCycleTime" BO_ 304 4;
+BA_ "GenMsgCycleTime" BO_ 305 4;
+BA_ "GenMsgCycleTime" BO_ 306 4;
+BA_ "GenMsgCycleTime" BO_ 307 4;
+BA_ "GenMsgCycleTime" BO_ 320 2;
+BA_ "GenMsgCycleTime" BO_ 321 2;
+BA_ "GenMsgCycleTime" BO_ 322 2;
+BA_ "GenMsgCycleTime" BO_ 323 2;
+BA_ "GenMsgCycleTime" BO_ 328 2;
+BA_ "GenMsgCycleTime" BO_ 329 2;
+BA_ "GenMsgCycleTime" BO_ 330 2;
+BA_ "GenMsgCycleTime" BO_ 331 2;
+BA_ "GenMsgCycleTime" BO_ 336 10;
+BA_ "GenMsgCycleTime" BO_ 337 10;
+BA_ "GenMsgCycleTime" BO_ 338 10;
+BA_ "GenMsgCycleTime" BO_ 339 10;
+BA_ "GenMsgCycleTime" BO_ 352 100;
+BA_ "GenMsgCycleTime" BO_ 353 100;
+BA_ "GenMsgCycleTime" BO_ 354 100;
+BA_ "GenMsgCycleTime" BO_ 355 100;
+BA_ "GenMsgCycleTime" BO_ 368 1000;
+BA_ "GenMsgCycleTime" BO_ 369 1000;
+BA_ "GenMsgCycleTime" BO_ 370 1000;
+BA_ "GenMsgCycleTime" BO_ 371 1000;
+BA_ "GenMsgCycleTime" BO_ 1000 50;

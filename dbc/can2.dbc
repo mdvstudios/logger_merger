@@ -1,0 +1,1884 @@
+VERSION ""
+
+
+NS_ :
+    NS_DESC_
+    CM_
+    BA_DEF_
+    BA_
+    VAL_
+    CAT_DEF_
+    CAT_
+    FILTER
+    BA_DEF_DEF_
+    EV_DATA_
+    ENVVAR_DATA_
+    SGTYPE_
+    SGTYPE_VAL_
+    BA_DEF_SGTYPE_
+    BA_SGTYPE_
+    SIG_TYPE_REF_
+    VAL_TABLE_
+    SIG_GROUP_
+    SIG_VALTYPE_
+    SIGTYPE_VALTYPE_
+    BO_TX_BU_
+    BA_DEF_REL_
+    BA_REL_
+    BA_DEF_DEF_REL_
+    BU_SG_REL_
+    BU_EV_REL_
+    BU_BO_REL_
+    SG_MUL_VAL_
+
+BS_:
+BU_: SMUF SWA SW TCU EBS EXT MCU PCU RES LV IVT HV IMU SMUR EMB SFrace IMD
+
+VAL_TABLE_ OPCODES 1 "GET_REQ" 2 "SET_REQ" 3 "GET_ALL_REQ" 128 "RES" 253 "ERR_OUT_OF_RANGE" 254 "ERR_WRITE_RO" 255 "ERR";
+VAL_TABLE_ TX_CONTROL_COMMAND 0 "TX_ENABLE" 1 "TX_QUIET";
+VAL_TABLE_ PEDAL_CALIB_REQ 4 "throttle_100" 3 "throttle_0" 2 "brake_200" 1 "brake_100" 0 "brake_0";
+VAL_TABLE_ MAN_MISSIONS  5 "free_practice" 4 "daq" 3 "endurance" 2 "autocross" 1 "skidpad" 0 "acceleration";
+VAL_TABLE_ DV_MISSIONS 6 "trackdrive" 5 "autocross" 4 "skidpad" 3 "acceleration" 2 "ebs_test" 1 "debug_inspection" 0 "inspection";
+VAL_TABLE_ TV_STRAT 0 "pos0" 1 "pos1" 2 "pos2" 3 "pos3" 4 "pos4" 5 "pos5" 6 "pos6" 7 "pos7" 8 "pos8" 9 "pos9";
+VAL_TABLE_ HUMAN_DRIVERS 0 "pavan" 1 "william" 2 "casarin" 3 "bacch" 4 "facco" 5 "free_1" 6 "free_2";
+VAL_TABLE_ VCU_ERR_TRACE 47 "uart_display_not_responding" 46 "update_err" 45 "rtd_ts_ready_failed" 44 "rtd_precharge_failed" 43 "rtd_waiting_for_precharge_failed" 42 "engine_error" 41 "can_send" 40 "init_error" 39 "emergency_module_raise_limit_buffer_exceeded" 38 "torque_vectoring_solve_limit_buffer_exceeded" 37 "torque_vectoring_raise_limit_buffer_exceeded" 36 "dv_ts_state_unreachable" 35 "dv_embedded_mission_status_error" 34 "dv_res_emergency" 33 "dv_unreachable_code" 32 "maps_unreachable_code" 31 "ts_unreachable_code" 30 "driver_input_unreachable_code" 29 "ts_setpoint_unreachable_code" 28 "dv_cont_wait_embedded_alive" 27 "dv_cont_wait_mission_finished" 26 "dv_cont_wait_res_ok" 25 "dv_cont_wait_ebs_ok" 24 "dv_init_wait_asb_check" 23 "dv_init_wait_ts_ready" 22 "dv_init_wait_ebs_ok" 21 "dv_init_wait_embedded_ready" 20 "dv_init_wait_embedded_alive" 19 "dv_init_wait_embedded_first_message" 18 "dv_init_wait_res_alive" 17 "dv_init_wait_res_start" 16 "imu_not_responding" 15 "ivt_not_responding" 14 "smuf_sense_fault" 13 "smuf_not_responding" 12 "ebs_status_error" 11 "ebs_not_responding" 10 "bmshv_not_responding" 9 "bmslv_not_responding" 8 "flash_memory_error" 7 "out_of_heap" 6 "module_not_responding" 5 "torque_vectoring_torque_mismatch" 4 "busoff" 3 "busoff_scs_failed" 2 "unpack_error" 1 "pack_error" 0 "no_error";
+
+
+BO_ 0 NMT: 2 MCU
+ SG_ command : 0|8@1+ (1,0) [0|0] "" RES, SWA
+ SG_ node_id : 8|8@1+ (1,0) [0|17] "" RES, SWA
+
+BO_ 10 ASServiceBrake: 1 EMB
+ SG_ status : 0|1@1+ (1,0) [0|1] "ON" EBS, MCU
+
+BO_ 11 ASServiceBrakeAck: 1 EBS
+ SG_ received : 0|1@1+ (1,0) [0|1] "ON" EMB, MCU
+
+BO_ 15 VCUErrTrace: 3 MCU
+ SG_ core0_error : 0|8@1+ (1,0) [0|255] "" TCU
+ SG_ core1_error : 8|8@1+ (1,0) [0|255] "" TCU
+ SG_ core2_error : 16|8@1+ (1,0) [0|255] "" TCU
+
+BO_ 20 AMIMissionRequest: 1 SW
+ SG_ requested_mission : 0|4@1+ (1,0) [0|9] "" MCU
+
+BO_ 30 DRSDriverActuation: 1 SW
+ SG_ open_request : 0|1@1+ (1,0) [0|0] "" MCU
+
+BO_ 31 DRSActuationRequest: 1 MCU
+ SG_ status : 0|1@1+ (1,0) [0|0] "OPEN" PCU
+
+BO_ 32 DRSActuationAck: 1 PCU
+ SG_ ack : 0|1@1+ (1,0) [0|0] "OPEN" MCU
+
+BO_ 33 DRSStatusRequest: 1 MCU
+ SG_ request : 0|1@1+ (1,0) [0|0] "" SMUR
+
+BO_ 34 DRSStatus: 1 SMUR
+ SG_ status : 0|2@1+ (1,0) [0|3] "" MCU, TCU
+
+BO_ 36 IMD_Request: 8 VECTOR__XXX
+ SG_ index : 0|8@1+ (1,0) [0|255] "" IMD
+ SG_ data_1 : 8|8@1+ (1,0) [0|255] "" IMD
+ SG_ data_2 : 16|8@1+ (1,0) [0|255] "" IMD
+ SG_ data_3 : 24|8@1+ (1,0) [0|255] "" IMD
+ SG_ data_4 : 32|8@1+ (1,0) [0|255] "" IMD
+ SG_ data_5 : 40|8@1+ (1,0) [0|255] "" IMD
+ SG_ data_6 : 48|8@1+ (1,0) [0|255] "" IMD
+ SG_ data_7 : 56|8@1+ (1,0) [0|255] "" IMD
+
+BO_ 35 IMD_Response: 8 IMD
+ SG_ index : 0|8@1+ (1,0) [0|255] "" VECTOR__XXX
+ SG_ data_1 : 8|8@1+ (1,0) [0|255] "" VECTOR__XXX
+ SG_ data_2 : 16|8@1+ (1,0) [0|255] "" VECTOR__XXX
+ SG_ data_3 : 24|8@1+ (1,0) [0|255] "" VECTOR__XXX
+ SG_ data_4 : 32|8@1+ (1,0) [0|255] "" VECTOR__XXX
+ SG_ data_5 : 40|8@1+ (1,0) [0|255] "" VECTOR__XXX
+ SG_ data_6 : 48|8@1+ (1,0) [0|255] "" VECTOR__XXX
+ SG_ data_7 : 56|8@1+ (1,0) [0|255] "" VECTOR__XXX
+
+BO_ 40 RF: 1 MCU
+ SG_ status : 0|1@1+ (1,0) [0|0] "ON" PCU, TCU
+
+BO_ 41 RFAck: 1 PCU
+ SG_ status : 0|1@1+ (1,0) [0|0] "ON" MCU
+
+BO_ 42 EmbeddedSupply: 1 MCU
+ SG_ status : 0|1@1+ (1,0) [0|0] "ON" PCU, TCU
+
+BO_ 43 EmbeddedSupplyAck: 1 PCU
+ SG_ status : 0|1@1+ (1,0) [0|0] "ON" MCU
+
+BO_ 44 ResLidarSupply: 1 MCU
+ SG_ status : 0|1@1+ (1,0) [0|0] "ON" PCU, TCU
+
+BO_ 45 ResLidarSupplyAck: 1 PCU
+ SG_ status : 0|1@1+ (1,0) [0|0] "ON" MCU
+
+BO_ 46 InverterSupply: 1 MCU
+ SG_ status : 0|1@1+ (1,0) [0|0] "ON" PCU, TCU
+
+BO_ 47 InverterSupplyAck: 1 PCU
+ SG_ status : 0|1@1+ (1,0) [0|0] "ON" MCU
+
+BO_ 50 PCUFault: 1 PCU
+ SG_ fault_dv : 0|1@1+ (1,0) [0|1] "FAULT" VECTOR__XXX
+ SG_ fault_inverter : 1|1@1+ (1,0) [0|1] "FAULT" VECTOR__XXX
+ SG_ fault_pumpl : 2|1@1+ (1,0) [0|1] "FAULT" VECTOR__XXX
+ SG_ fault_pumpr : 3|1@1+ (1,0) [0|1] "FAULT" VECTOR__XXX
+ SG_ fault_fanbattr : 4|1@1+ (1,0) [0|1] "FAULT" VECTOR__XXX
+ SG_ fault_fanbattl : 5|1@1+ (1,0) [0|1] "FAULT" VECTOR__XXX
+ SG_ fault_fanradl : 6|1@1+ (1,0) [0|1] "FAULT" VECTOR__XXX
+ SG_ fault_fanradr : 7|1@1+ (1,0) [0|1] "FAULT" VECTOR__XXX
+
+BO_ 55 IMD_Info_General: 8 IMD
+ SG_ r_iso_corrected : 0|16@1+ (1,0) [0|65535] "kOhm" VECTOR__XXX
+ SG_ r_iso_status : 16|8@1+ (1,0) [0|255] "" VECTOR__XXX
+ SG_ measurement_counter : 24|8@1+ (1,0) [0|255] "" VECTOR__XXX
+ SG_ alarm_dev_error : 32|1@1+ (1,0) [0|1] "" VECTOR__XXX
+ SG_ alarm_hv_pos_conn_fail : 33|1@1+ (1,0) [0|1] "" VECTOR__XXX
+ SG_ alarm_hv_neg_conn_fail : 34|1@1+ (1,0) [0|1] "" VECTOR__XXX
+ SG_ alarm_earth_conn_fail : 35|1@1+ (1,0) [0|1] "" VECTOR__XXX
+ SG_ alarm_iso_error : 36|1@1+ (1,0) [0|1] "" VECTOR__XXX
+ SG_ alarm_iso_warning : 37|1@1+ (1,0) [0|1] "" VECTOR__XXX
+ SG_ alarm_iso_outdated : 38|1@1+ (1,0) [0|1] "" VECTOR__XXX
+ SG_ alarm_unbalance : 39|1@1+ (1,0) [0|1] "" VECTOR__XXX
+ SG_ alarm_undervoltage : 40|1@1+ (1,0) [0|1] "" VECTOR__XXX
+ SG_ alarm_unsafe_to_start : 41|1@1+ (1,0) [0|1] "" VECTOR__XXX
+ SG_ alarm_earthlift_open : 42|1@1+ (1,0) [0|1] "" VECTOR__XXX
+ SG_ device_activity : 48|8@1+ (1,0) [0|255] "" VECTOR__XXX
+
+BO_ 56 IMD_Info_IsolationDetail: 8 IMD
+ SG_ r_iso_neg : 0|16@1+ (1,0) [0|65535] "kOhm" VECTOR__XXX
+ SG_ r_iso_pos : 16|16@1+ (1,0) [0|65535] "kOhm" VECTOR__XXX
+ SG_ r_iso_original : 32|16@1+ (1,0) [0|65535] "kOhm" VECTOR__XXX
+ SG_ measurement_counter : 48|8@1+ (1,0) [0|255] "" VECTOR__XXX
+ SG_ quality : 56|8@1+ (1,0) [0|255] "%" VECTOR__XXX
+
+BO_ 57 IMD_Info_Voltage: 8 IMD
+ SG_ hv_system : 0|16@1+ (0.05,-1606.4) [-1606.4|1606.35] "V" VECTOR__XXX
+ SG_ hv_neg_to_earth : 16|16@1+ (0.05,-1606.4) [-1606.4|1606.35] "V" VECTOR__XXX
+ SG_ hv_pos_to_earth : 32|16@1+ (0.05,-1606.4) [-1606.4|1606.35] "V" VECTOR__XXX
+ SG_ measurement_counter : 48|8@1+ (1,0) [0|255] "" VECTOR__XXX
+
+BO_ 58 IMD_Info_IT_System: 8 IMD
+ SG_ capacity_value : 0|16@1+ (0.1,0) [0|6553.5] "uF" VECTOR__XXX
+ SG_ capacity_counter : 16|8@1+ (1,0) [0|255] "" VECTOR__XXX
+ SG_ unbalance_value : 24|8@1+ (1,0) [0|255] "%" VECTOR__XXX
+ SG_ unbalance_counter : 32|8@1+ (1,0) [0|255] "" VECTOR__XXX
+
+BO_ 60 Waypoint: 1 SW
+ SG_ waypoint : 0|1@1+ (1,0) [0|1] "" TCU
+
+BO_ 61 LapButton: 1 SW
+ SG_ pressed : 0|1@1+ (1,0) [0|1] "" TCU, MCU
+
+BO_ 70 Knob: 2 SW
+ SG_ left : 0|4@1+ (1,0) [0|9] "" MCU
+ SG_ center : 4|4@1+ (1,0) [0|9] "" MCU
+ SG_ right : 8|4@1+ (1,0) [0|9] "" MCU
+
+BO_ 71 KnobRelative: 1 SW
+ SG_ knob : 0|2@1+ (1,0) [0|2] "" MCU
+ SG_ change : 2|2@1- (1,0) [-1|1] "" MCU
+
+BO_ 80 PedalCalibReq: 1 SW
+ SG_ request : 0|3@1+ (1,0) [0|4] "" SMUF
+
+BO_ 81 DriverCalibration: 1 SW
+ SG_ pedal : 0|2@1+ (1,0) [0|0] "" MCU
+
+BO_ 82 PedalCalibAck: 1 SMUF
+ SG_ request : 0|3@1+ (1,0) [0|4] "" SW
+ SG_ ok      : 3|1@1+ (1,0) [0|1] "" SW
+
+BO_ 90 LVError: 1 BMSLV
+ SG_ error_lv : 0|8@1+ (1,0) [0|1] "" MCU, TCU
+
+BO_ 100 BMSLVBalancingRequest: 1 TCU
+ SG_ balancing_lv : 0|8@1- (1,0) [0|1] "" BMSLV
+
+BO_ 110 TxBltMCU: 8 TCU
+  SG_ reserved : 0|64@1+ (1,0) [0|0] "" MCU
+
+BO_ 111 TxBltPCU: 8 TCU
+  SG_ reserved : 0|64@1+ (1,0) [0|0] "" PCU
+
+BO_ 112 TxBltSMUF: 8 TCU
+  SG_ reserved : 0|64@1+ (1,0) [0|0] "" SMUF
+
+BO_ 113 TxBltSMUR: 8 TCU
+  SG_ reserved : 0|64@1+ (1,0) [0|0] "" SMUR
+
+BO_ 114 TxBltEBS: 8 TCU
+  SG_ reserved : 0|64@1+ (1,0) [0|0] "" EBS
+
+BO_ 120 RxBltMCU: 8 MCU
+  SG_ reserved : 0|64@1+ (1,0) [0|0] "" TCU
+
+BO_ 121 RxBltPCU: 8 PCU
+  SG_ reserved : 0|64@1+ (1,0) [0|0] "" TCU
+
+BO_ 122 RxBltSMUF: 8 SMUF
+  SG_ reserved : 0|64@1+ (1,0) [0|0] "" TCU
+
+BO_ 123 RxBltSMUR: 8 SMUR
+  SG_ reserved : 0|64@1+ (1,0) [0|0] "" TCU
+
+BO_ 124 RxBltEBS: 8 EBS
+  SG_ reserved : 0|64@1+ (1,0) [0|0] "" TCU
+
+BO_ 130 TxControl: 1 TCU
+ SG_ command : 0|8@1+ (1,0) [0|1] "" MCU, PCU, SMUF, SMUR, EBS
+
+BO_ 145 SYNC_RES: 0 RES
+
+BO_ 250 AMISelectedMission: 1 MCU
+ SG_ driver_m M : 0|1@1+ (1,0) [0|1] "" SW, EMB, TCU
+ SG_ mission_m m0 : 1|3@1+ (1,0) [0|7] "" SW, EMB, TCU
+ SG_ mission_dv m1 : 1|3@1+ (1,0) [0|7] "" SW, EMB, TCU
+
+BO_ 256 TimeStamp_RES: 0 MCU
+
+BO_ 307 PcuCoolingPumpOverride: 1 SW
+ SG_ pump : 0|1@1+ (1,0) [0|1] "" MCU
+
+BO_ 308 PcuCoolingFanOverride: 1 SW
+ SG_ fan : 0|1@1+ (1,0) [0|1] "" MCU
+
+BO_ 309 PcuCoolingPumpOverrideAck: 1 PCU
+ SG_ pump : 0|1@1+ (1,0) [0|1] "" SW
+
+BO_ 310 PcuCoolingFanOverrideAck: 1 PCU
+ SG_ fan : 0|1@1+ (1,0) [0|1] "" SW
+
+BO_ 260 BMSHVSDC: 4 BMSHV
+ SG_ air_1 : 0|1@1+ (1,0) [0|0] "CLOSED" MCU, TCU
+ SG_ air_2 : 1|1@1+ (1,0) [0|0] "CLOSED" MCU, TCU
+ SG_ air_precharge : 2|1@1+ (1,0) [0|0] "CLOSED" MCU, TCU
+ SG_ sdc_endpoint : 3|1@1+ (1,0) [0|1] "active" EBS
+
+BO_ 270 DVMissionStatus: 1 EMB
+ SG_ mission_status : 0|3@1+ (1,0) [1|6] "" MCU, TCU
+
+BO_ 271 DVStackStatus: 1 EMB
+ SG_ maxon_ok : 0|1@1+ (1,0) [0|0] "" VECTOR__XXX
+ SG_ lidar_ok : 1|1@1+ (1,0) [0|0] "" VECTOR__XXX
+ SG_ perception_ok : 2|1@1+ (1,0) [0|0] "" VECTOR__XXX
+ SG_ odometry_ok : 3|1@1+ (1,0) [0|0] "" VECTOR__XXX
+ SG_ slam_ok : 4|1@1+ (1,0) [0|0] "" VECTOR__XXX
+ SG_ path_planning_ok : 5|1@1+ (1,0) [0|0] "" VECTOR__XXX
+ SG_ lateral_ok : 6|1@1+ (1,0) [0|0] "" VECTOR__XXX
+ SG_ longitudinal_ok : 7|1@1+ (1,0) [0|0] "" VECTOR__XXX
+
+BO_ 272 EmbeddedTemp: 2 EMB
+ SG_ cpu_temp : 0|11@1+ (0.1,0) [0|0] "C" PCU, SW
+
+BO_ 280 ACKDisplay: 1 SW
+ SG_ uart_fault : 0|1@1+ (1,0) [0|1] "" MCU
+
+BO_ 401 TPDO1RES: 8 RES
+ SG_ estop1 : 0|1@1+ (1,0) [0|1] "NOT_PRESSED" MCU
+ SG_ switch_status : 1|1@1+ (1,0) [0|0] "PRESSED" MCU, TCU
+ SG_ button_status : 2|1@1+ (1,0) [0|0] "PRESSED" MCU, TCU
+ SG_ estop2 : 31|1@1+ (1,0) [0|1] "NOT_PRESSED" MCU
+ SG_ radio_quality : 48|8@1+ (1,0) [0|100] "%" MCU, TCU
+ SG_ mode_selection : 63|1@1+ (1,0) [0|0] "RACE_MODE" MCU, TCU
+
+BO_ 410 IMU1: 8 IMU
+ SG_ acc_x : 0|32@1- (1,0) [0|0] "m/s^2" MCU, EMB, TCU
+ SG_ acc_y : 32|32@1- (1,0) [0|0] "m/s^2" MCU, EMB, TCU
+
+BO_ 411 IMU2: 8 IMU
+ SG_ acc_z : 0|32@1- (1,0) [0|0] "m/s^2" MCU, EMB, TCU
+ SG_ omega_x : 32|32@1- (1,0) [0|0] "rad/s" MCU, EMB, TCU
+
+BO_ 412 IMU3: 8 IMU
+ SG_ omega_y : 0|32@1- (1,0) [0|0] "rad/s" MCU, EMB, TCU
+ SG_ omega_z : 32|32@1- (1,0) [0|0] "rad/s" MCU, EMB, TCU
+
+BO_ 420 DVDriver: 4 EMB
+ SG_ throttle : 0|15@1- (0.01,0) [-100|100] "%" MCU, TCU
+ SG_ steering : 15|11@1- (0.1413,0) [-120|120] "°" MCU, TCU
+ SG_ drs : 26|1@1+ (1,0) [0|0] "" MCU, TCU
+
+BO_ 430 EBSStatus: 2 EBS
+ SG_ asb_ebs_state : 0|2@1+ (1,0) [1|3] "" MCU, TCU
+ SG_ asb_redundancy_state : 2|2@1+ (1,0) [1|3] "" MCU
+ SG_ asnode : 4|1@1+ (1,0) [0|1] "closed" MCU, TCU
+ SG_ asnodeSDC : 5|1@1+ (1,0) [0|1] "active" TCU
+ SG_ error : 6|4@1+ (1,0) [0|11] "" MCU, TCU
+
+BO_ 440 MCUStatus: 3 MCU
+ SG_ sdc_scs : 0|1@1+ (1,0) [0|0] "OPEN" TCU
+ SG_ sdc_hidden : 1|1@1+ (1,0) [0|0] "OPEN" SW, TCU
+ SG_ rtd_req_ack : 2|1@1+ (1,0) [0|0] "" TCU
+ SG_ ts_status : 3|4@1+ (1,0) [0|0] "PHASE" PCU, SMUF, TCU
+ SG_ input_impl : 7|1@1+ (1,0) [0|0] "ON" TCU
+ SG_ can_pos_torque : 8|1@1+ (1,0) [0|0] "" TCU
+ SG_ can_neg_torque : 9|1@1+ (1,0) [0|0] "" TCU
+ SG_ req_pos_torque : 10|1@1+ (1,0) [0|0] "" TCU
+ SG_ req_neg_torque : 11|1@1+ (1,0) [0|0] "" TCU
+ SG_ air_1_status : 12|1@1+ (1,0) [0|0] "OPEN" TCU
+ SG_ air_prech_status : 13|1@1+ (1,0) [0|0] "OPEN" TCU
+ SG_ as_status : 14|3@1+ (1,0) [0|0] "" EMB, TCU
+ SG_ ams_status : 17|1@1+ (1,0) [0|0] "CLOSE" TCU
+ SG_ imd_status : 18|1@1+ (1,0) [0|0] "CLOSE" TCU
+ SG_ busoff_in_last_sec : 19|1@1+ (1,0) [0|0] "" TCU, SW
+
+BO_ 441 TVFreq: 3 MCU
+ SG_ exe_since_last : 0|8@1+ (1,0) [0|0] "" VECTOR__XXX
+ SG_ max_time : 8|16@1+ (0.01,0) [0|0] "ms" VECTOR__XXX
+
+BO_ 450 SMUFSense: 5 SMUF
+ SG_ throttle : 0|12@1+ (0.025,0) [0|100] "%" MCU
+ SG_ brake : 12|12@1+ (0.025,0) [0|100] "%" MCU
+ SG_ steering : 24|12@1- (0.1,0) [-120|120] "°" MCU, EMB
+ SG_ fault_throttle : 36|1@1+ (1,0) [0|1] "FAULT" MCU
+ SG_ fault_brake : 37|1@1+ (1,0) [0|1] "FAULT" MCU
+ SG_ fault_steering : 38|1@1+ (1,0) [0|1] "FAULT" MCU
+
+BO_ 460 SMUFPneumaticPress: 4 SMUF
+ SG_ press_left_tank : 0|12@1+ (0.0025,0) [0|10] "bar" EBS
+ SG_ press_right_tank : 12|12@1+ (0.0025,0) [0|10] "bar" EBS
+ SG_ fault_left_tank : 24|1@1+ (1,0) [0|1] "" EBS, MCU
+ SG_ fault_right_tank : 25|1@1+ (1,0) [0|1] "" EBS, MCU
+
+BO_ 470 SMUFHydraulicPress: 2 SMUF
+ SG_ press_front : 0|13@1+ (0.025,0) [0|150] "bar" EBS, MCU
+ SG_ fault_press_front : 13|1@1+ (1,0) [0|1] "FAULT" EBS, MCU
+
+BO_ 471 SMURHydraulicPress: 2 SMUR
+ SG_ press_rear : 0|12@1+ (0.025,0) [0|100] "bar" EBS, MCU, SMUF
+ SG_ fault_press_rear : 12|1@1+ (1,0) [0|1] "FAULT" EBS, MCU, SMUF
+
+BO_ 480 IVTCurrent: 6 IVT
+ SG_ ivt_id_result_i : 7|8@0+ (1,0) [0|0] ""  TCU
+ SG_ ivt_msgcount_result_i : 11|4@0+ (1,0) [0|0] ""  TCU
+ SG_ ivt_result_i_ocs : 12|1@0+ (1,0) [0|0] "" VECTOR__XXX
+ SG_ ivt_result_i_channel_error : 13|1@0+ (1,0) [0|0] "" VECTOR__XXX 
+ SG_ ivt_result_i_measurement_error : 14|1@0+ (1,0) [0|0] "" VECTOR__XXX
+ SG_ ivt_result_i_system_error : 15|1@0+ (1,0) [0|0] "" VECTOR__XXX
+ SG_ ivt_result_i : 23|32@0- (1,0) [-2147483648|2147483647] "mA"  TCU
+
+BO_ 481 IVTU1: 6 IVT
+ SG_ ivt_id_result_u1 : 7|8@0+ (1,0) [0|0] ""  TCU
+ SG_ ivt_msgcount_result_u1 : 11|4@0+ (1,0) [0|0] ""  TCU
+ SG_ ivt_result_u1_ocs : 12|1@0+ (1,0) [0|0] "" VECTOR__XXX
+ SG_ ivt_result_u1_channel_error : 13|1@0+ (1,0) [0|0] "" VECTOR__XXX 
+ SG_ ivt_result_u1_measurement_error : 14|1@0+ (1,0) [0|0] "" VECTOR__XXX
+ SG_ ivt_result_u1_system_error : 15|1@0+ (1,0) [0|0] "" VECTOR__XXX
+ SG_ ivt_result_u1 : 23|32@0- (1,0) [-2147483648|2147483647] "mV"  TCU
+
+BO_ 482 IVTU2: 6 IVT
+ SG_ ivt_id_result_u2 : 7|8@0+ (1,0) [0|0] ""  TCU
+ SG_ ivt_msgcount_result_u2 : 11|4@0+ (1,0) [0|0] ""  TCU
+ SG_ ivt_result_u2_ocs : 12|1@0+ (1,0) [0|0] "" VECTOR__XXX
+ SG_ ivt_result_u2_channel_error : 13|1@0+ (1,0) [0|0] "" VECTOR__XXX 
+ SG_ ivt_result_u2_measurement_error : 14|1@0+ (1,0) [0|0] "" VECTOR__XXX
+ SG_ ivt_result_u2_system_error : 15|1@0+ (1,0) [0|0] "" VECTOR__XXX
+ SG_ ivt_result_u2 : 23|32@0- (1,0) [-2147483648|2147483647] "mV"  TCU
+
+BO_ 483 IVTWH: 6 IVT
+ SG_ ivt_id_result_wh : 7|8@0+ (1,0) [7|7] ""  TCU
+ SG_ ivt_msgcount_result_wh : 11|4@0+ (1,0) [0|0] ""  TCU
+ SG_ ivt_result_wh_ocs : 12|1@0+ (1,0) [0|0] "" VECTOR__XXX
+ SG_ ivt_result_wh_channel_error : 13|1@0+ (1,0) [0|0] "" VECTOR__XXX
+ SG_ ivt_result_wh_measurement_error : 14|1@0+ (1,0) [0|0] "" VECTOR__XXX
+ SG_ ivt_result_wh_system_error : 15|1@0+ (1,0) [0|0] "" VECTOR__XXX
+ SG_ ivt_result_wh : 23|32@0- (1,0) [-2147483648|2147483647] "Wh"  TCU
+
+BO_ 500 SDOPCU: 7 PCU
+ SG_ opcode             : 0|8@1+ (1,0) [0|255] ""  VECTOR__XXX
+ SG_ var_id M           : 8|10@1+ (1,0) [0|1023] "" VECTOR__XXX
+ SG_ flags              : 18|6@1+ (1,0) [0|63] ""  VECTOR__XXX
+ SG_ dbc_hash m0        : 24|32@1+ (1,0) [0|0] "" VECTOR__XXX
+ SG_ send_asms m1       : 24|1@1+ (1,0) [0|1] "" VECTOR__XXX
+ SG_ temp_tsac_r2d_min             m2  : 24|32@1+ (1,0) [0|0] "C" VECTOR__XXX
+ SG_ temp_tsac_r2d_max             m3  : 24|32@1+ (1,0) [0|0] "C" VECTOR__XXX
+ SG_ pwm_tsac_r2d_min              m4  : 24|8@1+ (1,0) [0|100] "%" VECTOR__XXX
+ SG_ pwm_tsac_r2d_max              m5  : 24|8@1+ (1,0) [0|100] "%" VECTOR__XXX
+ SG_ temp_tsac_lv_min              m6  : 24|32@1+ (1,0) [0|0] "C" VECTOR__XXX
+ SG_ temp_tsac_lv_max              m7  : 24|32@1+ (1,0) [0|0] "C" VECTOR__XXX
+ SG_ pwm_tsac_lv_min               m8  : 24|8@1+ (1,0) [0|100] "%" VECTOR__XXX
+ SG_ pwm_tsac_lv_max               m9  : 24|8@1+ (1,0) [0|100] "%" VECTOR__XXX
+ SG_ max_pwm_air_left              m10 : 24|8@1+ (1,0) [0|100] "%" VECTOR__XXX
+ SG_ max_pwm_air_right             m11 : 24|8@1+ (1,0) [0|100] "%" VECTOR__XXX
+ SG_ max_pwm_pump_left             m12 : 24|8@1+ (1,0) [0|100] "%" VECTOR__XXX
+ SG_ max_pwm_pump_right            m13 : 24|8@1+ (1,0) [0|100] "%" VECTOR__XXX
+ SG_ sum_factor_air_left           m14 : 24|32@1+ (1,0) [0|0] "" VECTOR__XXX
+ SG_ sum_factor_air_right          m15 : 24|32@1+ (1,0) [0|0] "" VECTOR__XXX
+ SG_ sum_factor_pump_left          m16 : 24|32@1+ (1,0) [0|0] "" VECTOR__XXX
+ SG_ sum_factor_pump_right         m17 : 24|32@1+ (1,0) [0|0] "" VECTOR__XXX
+ SG_ temp_motor_left_drone_fan_lv_min m18 : 24|32@1+ (1,0) [0|0] "C" VECTOR__XXX
+ SG_ temp_motor_left_drone_fan_lv_max m19 : 24|32@1+ (1,0) [0|0] "C" VECTOR__XXX
+ SG_ pwm_motor_left_drone_fan_lv_min m20 : 24|8@1+ (1,0) [0|100] "%" VECTOR__XXX
+ SG_ pwm_motor_left_drone_fan_lv_max m21 : 24|8@1+ (1,0) [0|100] "%" VECTOR__XXX
+ SG_ temp_inverter_left_drone_fan_lv_min m22 : 24|32@1+ (1,0) [0|0] "C" VECTOR__XXX
+ SG_ temp_inverter_left_drone_fan_lv_max m23 : 24|32@1+ (1,0) [0|0] "C" VECTOR__XXX
+ SG_ pwm_inverter_left_drone_fan_lv_min m24 : 24|8@1+ (1,0) [0|100] "%" VECTOR__XXX
+ SG_ pwm_inverter_left_drone_fan_lv_max m25 : 24|8@1+ (1,0) [0|100] "%" VECTOR__XXX
+ SG_ temp_motor_right_drone_fan_lv_min m26 : 24|32@1+ (1,0) [0|0] "C" VECTOR__XXX
+ SG_ temp_motor_right_drone_fan_lv_max m27 : 24|32@1+ (1,0) [0|0] "C" VECTOR__XXX
+ SG_ pwm_motor_right_drone_fan_lv_min m28 : 24|8@1+ (1,0) [0|100] "%" VECTOR__XXX
+ SG_ pwm_motor_right_drone_fan_lv_max m29 : 24|8@1+ (1,0) [0|100] "%" VECTOR__XXX
+ SG_ temp_inverter_right_drone_fan_lv_min m30 : 24|32@1+ (1,0) [0|0] "C" VECTOR__XXX
+ SG_ temp_inverter_right_drone_fan_lv_max m31 : 24|32@1+ (1,0) [0|0] "C" VECTOR__XXX
+ SG_ pwm_inverter_right_drone_fan_lv_min m32 : 24|8@1+ (1,0) [0|100] "%" VECTOR__XXX
+ SG_ pwm_inverter_right_drone_fan_lv_max m33 : 24|8@1+ (1,0) [0|100] "%" VECTOR__XXX
+ SG_ temp_motor_left_pump_lv_min    m34 : 24|32@1+ (1,0) [0|0] "C" VECTOR__XXX
+ SG_ temp_motor_left_pump_lv_max    m35 : 24|32@1+ (1,0) [0|0] "C" VECTOR__XXX
+ SG_ pwm_motor_left_pump_lv_min     m36 : 24|8@1+ (1,0) [0|100] "%" VECTOR__XXX
+ SG_ pwm_motor_left_pump_lv_max     m37 : 24|8@1+ (1,0) [0|100] "%" VECTOR__XXX
+ SG_ temp_inverter_left_pump_lv_min m38 : 24|32@1+ (1,0) [0|0] "C" VECTOR__XXX
+ SG_ temp_inverter_left_pump_lv_max m39 : 24|32@1+ (1,0) [0|0] "C" VECTOR__XXX
+ SG_ pwm_inverter_left_pump_lv_min  m40 : 24|8@1+ (1,0) [0|100] "%" VECTOR__XXX
+ SG_ pwm_inverter_left_pump_lv_max  m41 : 24|8@1+ (1,0) [0|100] "%" VECTOR__XXX
+ SG_ temp_motor_right_pump_lv_min   m42 : 24|32@1+ (1,0) [0|0] "C" VECTOR__XXX
+ SG_ temp_motor_right_pump_lv_max   m43 : 24|32@1+ (1,0) [0|0] "C" VECTOR__XXX
+ SG_ pwm_motor_right_pump_lv_min    m44 : 24|8@1+ (1,0) [0|100] "%" VECTOR__XXX
+ SG_ pwm_motor_right_pump_lv_max    m45 : 24|8@1+ (1,0) [0|100] "%" VECTOR__XXX
+ SG_ temp_inverter_right_pump_lv_min m46 : 24|32@1+ (1,0) [0|0] "C" VECTOR__XXX
+ SG_ temp_inverter_right_pump_lv_max m47 : 24|32@1+ (1,0) [0|0] "C" VECTOR__XXX
+ SG_ pwm_inverter_right_pump_lv_min m48 : 24|8@1+ (1,0) [0|100] "%" VECTOR__XXX
+ SG_ pwm_inverter_right_pump_lv_max m49 : 24|8@1+ (1,0) [0|100] "%" VECTOR__XXX
+ SG_ temp_embedded_left_drone_fan_lv_min m50 : 24|32@1+ (1,0) [0|0] "C" VECTOR__XXX
+ SG_ temp_embedded_left_drone_fan_lv_max m51 : 24|32@1+ (1,0) [0|0] "C" VECTOR__XXX
+ SG_ pwm_embedded_left_drone_fan_lv_min m52 : 24|8@1+ (1,0) [0|100] "%" VECTOR__XXX
+ SG_ pwm_embedded_left_drone_fan_lv_max m53 : 24|8@1+ (1,0) [0|100] "%" VECTOR__XXX
+ SG_ temp_embedded_left_pump_lv_min m54 : 24|32@1+ (1,0) [0|0] "C" VECTOR__XXX
+ SG_ temp_embedded_left_pump_lv_max m55 : 24|32@1+ (1,0) [0|0] "C" VECTOR__XXX
+ SG_ pwm_embedded_left_pump_lv_min  m56 : 24|8@1+ (1,0) [0|100] "%" VECTOR__XXX
+ SG_ pwm_embedded_left_pump_lv_max  m57 : 24|8@1+ (1,0) [0|100] "%" VECTOR__XXX
+ SG_ temp_motor_left_drone_fan_r2d_min m58 : 24|32@1+ (1,0) [0|0] "C" VECTOR__XXX
+ SG_ temp_motor_left_drone_fan_r2d_max m59 : 24|32@1+ (1,0) [0|0] "C" VECTOR__XXX
+ SG_ pwm_motor_left_drone_fan_r2d_min m60 : 24|8@1+ (1,0) [0|100] "%" VECTOR__XXX
+ SG_ pwm_motor_left_drone_fan_r2d_max m61 : 24|8@1+ (1,0) [0|100] "%" VECTOR__XXX
+ SG_ temp_inverter_left_drone_fan_r2d_min m62 : 24|32@1+ (1,0) [0|0] "C" VECTOR__XXX
+ SG_ temp_inverter_left_drone_fan_r2d_max m63 : 24|32@1+ (1,0) [0|0] "C" VECTOR__XXX
+ SG_ pwm_inverter_left_drone_fan_r2d_min m64 : 24|8@1+ (1,0) [0|100] "%" VECTOR__XXX
+ SG_ pwm_inverter_left_drone_fan_r2d_max m65 : 24|8@1+ (1,0) [0|100] "%" VECTOR__XXX
+ SG_ temp_motor_right_drone_fan_r2d_min m66 : 24|32@1+ (1,0) [0|0] "C" VECTOR__XXX
+ SG_ temp_motor_right_drone_fan_r2d_max m67 : 24|32@1+ (1,0) [0|0] "C" VECTOR__XXX
+ SG_ pwm_motor_right_drone_fan_r2d_min m68 : 24|8@1+ (1,0) [0|100] "%" VECTOR__XXX
+ SG_ pwm_motor_right_drone_fan_r2d_max m69 : 24|8@1+ (1,0) [0|100] "%" VECTOR__XXX
+ SG_ temp_inverter_right_drone_fan_r2d_min m70 : 24|32@1+ (1,0) [0|0] "C" VECTOR__XXX
+ SG_ temp_inverter_right_drone_fan_r2d_max m71 : 24|32@1+ (1,0) [0|0] "C" VECTOR__XXX
+ SG_ pwm_inverter_right_drone_fan_r2d_min m72 : 24|8@1+ (1,0) [0|100] "%" VECTOR__XXX
+ SG_ pwm_inverter_right_drone_fan_r2d_max m73 : 24|8@1+ (1,0) [0|100] "%" VECTOR__XXX
+ SG_ temp_motor_left_pump_r2d_min  m74 : 24|32@1+ (1,0) [0|0] "C" VECTOR__XXX
+ SG_ temp_motor_left_pump_r2d_max  m75 : 24|32@1+ (1,0) [0|0] "C" VECTOR__XXX
+ SG_ pwm_motor_left_pump_r2d_min   m76 : 24|8@1+ (1,0) [0|100] "%" VECTOR__XXX
+ SG_ pwm_motor_left_pump_r2d_max   m77 : 24|8@1+ (1,0) [0|100] "%" VECTOR__XXX
+ SG_ temp_inverter_left_pump_r2d_min m78 : 24|32@1+ (1,0) [0|0] "C" VECTOR__XXX
+ SG_ temp_inverter_left_pump_r2d_max m79 : 24|32@1+ (1,0) [0|0] "C" VECTOR__XXX
+ SG_ pwm_inverter_left_pump_r2d_min m80 : 24|8@1+ (1,0) [0|100] "%" VECTOR__XXX
+ SG_ pwm_inverter_left_pump_r2d_max m81 : 24|8@1+ (1,0) [0|100] "%" VECTOR__XXX
+ SG_ temp_motor_right_pump_r2d_min m82 : 24|32@1+ (1,0) [0|0] "C" VECTOR__XXX
+ SG_ temp_motor_right_pump_r2d_max m83 : 24|32@1+ (1,0) [0|0] "C" VECTOR__XXX
+ SG_ pwm_motor_right_pump_r2d_min  m84 : 24|8@1+ (1,0) [0|100] "%" VECTOR__XXX
+ SG_ pwm_motor_right_pump_r2d_max  m85 : 24|8@1+ (1,0) [0|100] "%" VECTOR__XXX
+ SG_ temp_inverter_right_pump_r2d_min m86 : 24|32@1+ (1,0) [0|0] "C" VECTOR__XXX
+ SG_ temp_inverter_right_pump_r2d_max m87 : 24|32@1+ (1,0) [0|0] "C" VECTOR__XXX
+ SG_ pwm_inverter_right_pump_r2d_min m88 : 24|8@1+ (1,0) [0|100] "%" VECTOR__XXX
+ SG_ pwm_inverter_right_pump_r2d_max m89 : 24|8@1+ (1,0) [0|100] "%" VECTOR__XXX
+ SG_ temp_embedded_left_drone_fan_r2d_min m90 : 24|32@1+ (1,0) [0|0] "C" VECTOR__XXX
+ SG_ temp_embedded_left_drone_fan_r2d_max m91 : 24|32@1+ (1,0) [0|0] "C" VECTOR__XXX
+ SG_ pwm_embedded_left_drone_fan_r2d_min m92 : 24|8@1+ (1,0) [0|100] "%" VECTOR__XXX
+ SG_ pwm_embedded_left_drone_fan_r2d_max m93 : 24|8@1+ (1,0) [0|100] "%" VECTOR__XXX
+ SG_ temp_embedded_left_pump_r2d_min m94 : 24|32@1+ (1,0) [0|0] "C" VECTOR__XXX
+ SG_ temp_embedded_left_pump_r2d_max m95 : 24|32@1+ (1,0) [0|0] "C" VECTOR__XXX
+ SG_ pwm_embedded_left_pump_r2d_min m96 : 24|8@1+ (1,0) [0|100] "%" VECTOR__XXX
+ SG_ pwm_embedded_left_pump_r2d_max m97 : 24|8@1+ (1,0) [0|100] "%" VECTOR__XXX
+ SG_ embedded_current_min          m98 : 24|32@1+ (1,0) [0|0] "A" VECTOR__XXX
+ SG_ embedded_current_max          m99 : 24|32@1+ (1,0) [0|0] "A" VECTOR__XXX
+ SG_ embedded_temp_min             m100 : 24|32@1+ (1,0) [0|0] "C" VECTOR__XXX
+ SG_ embedded_temp_max             m101 : 24|32@1+ (1,0) [0|0] "C" VECTOR__XXX
+ SG_ rain_cooling_mode             m102 : 24|8@1+ (1,0) [0|1] "" VECTOR__XXX
+ SG_ rain_test_mode                m103 : 24|8@1+ (1,0) [0|1] "" VECTOR__XXX
+ SG_ pump_left_use_esc             m104 : 24|8@1+ (1,0) [0|1] "" VECTOR__XXX
+ SG_ pump_right_use_esc            m105 : 24|8@1+ (1,0) [0|1] "" VECTOR__XXX
+ SG_ doesccalibrationonstartup     m106 : 24|8@1+ (1,0) [0|1] "" VECTOR__XXX
+ SG_ debug_sense                   m107 : 24|1@1+ (1,0) [0|1] "" VECTOR__XXX
+
+BO_ 501 SDOMCU: 7 MCU
+ SG_ opcode                   : 0|8@1+ (1,0) [0|255] ""  VECTOR__XXX
+ SG_ var_id M                 : 8|10@1+ (1,0) [0|1023] "" VECTOR__XXX
+ SG_ flags                    : 18|6@1+ (1,0) [0|63] ""  VECTOR__XXX
+ SG_ dbc_hash m0              : 24|32@1+ (1,0) [0|0] "" VECTOR__XXX
+ SG_ is_pos_torque_allowed m1 : 24|1@1+ (1,0) [0|0] "" VECTOR__XXX
+ SG_ is_neg_torque_allowed m2 : 24|1@1+ (1,0) [0|0] "" VECTOR__XXX
+ SG_ motor_max_torque m3      : 24|32@1+ (1,0) [0|0] "N" VECTOR__XXX
+ SG_ motor_max_rpm m4         : 24|32@1+ (1,0) [0|20000] "rpm" VECTOR__XXX
+ SG_ ms_to_rpm m5             : 24|32@1+ (1,0) [0|0] "rpm*s/m" VECTOR__XXX
+ SG_ lim_pos_torque m6        : 24|32@1+ (1,0) [0|0] "N" VECTOR__XXX
+ SG_ lim_neg_torque m7        : 24|32@1+ (1,0) [0|0] "N" VECTOR__XXX
+ SG_ lim_rpm m8               : 24|32@1+ (1,0) [0|0] "m/s" VECTOR__XXX
+ SG_ scs_active m9            : 24|1@1+ (1,0) [0|1] "" VECTOR__XXX
+ SG_ scs_monitor_bmsLv m10    : 24|1@1+ (1,0) [0|1] "" VECTOR__XXX
+ SG_ scs_monitor_bmsHv m11    : 24|1@1+ (1,0) [0|1] "" VECTOR__XXX
+ SG_ scs_monitor_ebs m12      : 24|1@1+ (1,0) [0|1] "" VECTOR__XXX
+ SG_ need_both_hydr_press m13 : 24|1@1+ (1,0) [0|1] "" VECTOR__XXX
+ SG_ cxtrce m14               : 24|8@1+ (1,0) [0|2] "" VECTOR__XXX
+ SG_ change_for_driver m15    : 24|1@1+ (1,0) [0|1] "" VECTOR__XXX
+ SG_ change_for_mission m16   : 24|1@1+ (1,0) [0|1] "" VECTOR__XXX
+ SG_ change_for_strat m17     : 24|1@1+ (1,0) [0|1] "" VECTOR__XXX
+ SG_ current_param_set m18    : 24|8@1+ (1,0) [0|4] "" VECTOR__XXX
+ SG_ current_m_mission m19    : 24|8@1+ (1,0) [0|5] "" VECTOR__XXX
+ SG_ current_m_driver m20     : 24|8@1+ (1,0) [0|6] "" VECTOR__XXX
+ SG_ current_m_strat m21      : 24|8@1+ (1,0) [0|9] "" VECTOR__XXX
+ SG_ current_dv_mission m22   : 24|8@1+ (1,0) [0|6] "" VECTOR__XXX
+ SG_ current_dv_strat m23     : 24|8@1+ (1,0) [0|9] "" VECTOR__XXX
+
+BO_ 502 SDOSMUF: 7 SMUF
+ SG_ opcode                              : 0|8@1+ (1,0) [0|255] "" VECTOR__XXX
+ SG_ var_id M                            : 8|10@1+ (1,0) [0|1023] "" VECTOR__XXX
+ SG_ flags                               : 18|6@1+ (1,0) [0|63] "" VECTOR__XXX
+ SG_ dbc_hash m0                         : 24|32@1+ (1,0) [0|0] "" VECTOR__XXX
+ SG_ staged_dirty_mask m1                : 24|8@1+ (1,0) [0|127] "" VECTOR__XXX
+ SG_ staged_apps_1_adc_100 m2            : 24|16@1+ (1,0) [0|4095] "ADC" VECTOR__XXX
+ SG_ staged_apps_1_adc_0 m3              : 24|16@1+ (1,0) [0|4095] "ADC" VECTOR__XXX
+ SG_ staged_apps_2_adc_100 m4            : 24|16@1+ (1,0) [0|4095] "ADC" VECTOR__XXX
+ SG_ staged_apps_2_adc_0 m5              : 24|16@1+ (1,0) [0|4095] "ADC" VECTOR__XXX
+ SG_ staged_brake_adc_200 m6             : 24|16@1+ (1,0) [0|4095] "ADC" VECTOR__XXX
+ SG_ staged_brake_adc_0 m7               : 24|16@1+ (1,0) [0|4095] "ADC" VECTOR__XXX
+ SG_ staged_brake_split_adc_raw m8       : 24|16@1+ (1,0) [0|4095] "ADC" VECTOR__XXX
+ SG_ calib_discard m9                    : 24|1@1+ (1,0) [0|1] "" VECTOR__XXX
+ SG_ staged_valid m10                    : 24|1@1+ (1,0) [0|1] "" VECTOR__XXX
+ SG_ calib_commit m11                    : 24|1@1+ (1,0) [0|1] "" VECTOR__XXX
+ SG_ persisted_apps_1_adc_100 m12        : 24|16@1+ (1,0) [0|4095] "ADC" VECTOR__XXX
+ SG_ persisted_apps_1_adc_0 m13          : 24|16@1+ (1,0) [0|4095] "ADC" VECTOR__XXX
+ SG_ persisted_apps_2_adc_100 m14        : 24|16@1+ (1,0) [0|4095] "ADC" VECTOR__XXX
+ SG_ persisted_apps_2_adc_0 m15          : 24|16@1+ (1,0) [0|4095] "ADC" VECTOR__XXX
+ SG_ persisted_brake_adc_200 m16         : 24|16@1+ (1,0) [0|4095] "ADC" VECTOR__XXX
+ SG_ persisted_brake_adc_0 m17           : 24|16@1+ (1,0) [0|4095] "ADC" VECTOR__XXX
+ SG_ persisted_brake_split_adc_raw m18   : 24|16@1+ (1,0) [0|4095] "ADC" VECTOR__XXX
+ SG_ debug_sense_driver m19              : 24|1@1+ (1,0) [0|1] "" VECTOR__XXX
+ SG_ debug_sense_temp m20                : 24|1@1+ (1,0) [0|1] "" VECTOR__XXX
+ SG_ debug_sense_suspy m21               : 24|1@1+ (1,0) [0|1] "" VECTOR__XXX
+ SG_ debug_sense_pneumatic_press m22     : 24|1@1+ (1,0) [0|1] "" VECTOR__XXX
+ SG_ debug_hydraulic_press m23           : 24|1@1+ (1,0) [0|1] "" VECTOR__XXX
+ SG_ staged_steering_c0 m24              : 24|16@1- (1,0) [-32768|32767] "tenth-deg" VECTOR__XXX
+ SG_ staged_steering_c1 m25              : 24|16@1- (1,0) [-32768|32767] "tenth-deg" VECTOR__XXX
+ SG_ staged_steering_c2 m26              : 24|16@1- (1,0) [-32768|32767] "tenth-deg" VECTOR__XXX
+ SG_ staged_steering_c3 m27              : 24|16@1- (1,0) [-32768|32767] "tenth-deg" VECTOR__XXX
+ SG_ staged_steering_backlash_offset m28 : 24|16@1- (1,0) [-300|300] "tenth-deg" VECTOR__XXX
+ SG_ steering_staged_valid m29           : 24|1@1+ (1,0) [0|1] "" VECTOR__XXX
+ SG_ steering_discard m30               : 24|1@1+ (1,0) [0|1] "" VECTOR__XXX
+ SG_ steering_commit m31                : 24|1@1+ (1,0) [0|1] "" VECTOR__XXX
+ SG_ persisted_steering_c0 m32          : 24|16@1- (1,0) [-32768|32767] "tenth-deg" VECTOR__XXX
+ SG_ persisted_steering_c1 m33          : 24|16@1- (1,0) [-32768|32767] "tenth-deg" VECTOR__XXX
+ SG_ persisted_steering_c2 m34          : 24|16@1- (1,0) [-32768|32767] "tenth-deg" VECTOR__XXX
+ SG_ persisted_steering_c3 m35          : 24|16@1- (1,0) [-32768|32767] "tenth-deg" VECTOR__XXX
+ SG_ persisted_steering_backlash_offset m36 : 24|16@1- (1,0) [-300|300] "tenth-deg" VECTOR__XXX
+
+BO_ 503 SDOSMUR: 7 SMUR
+ SG_ opcode               : 0|8@1+ (1,0) [0|255] ""  VECTOR__XXX
+ SG_ var_id M             : 8|10@1+ (1,0) [0|1023] "" VECTOR__XXX
+ SG_ flags                : 18|6@1+ (1,0) [0|63] ""  VECTOR__XXX
+ SG_ dbc_hash m0          : 24|32@1+ (1,0) [0|0] "" VECTOR__XXX
+ SG_ debug_sense_temp m1  : 24|1@1+ (1,0) [0|1] "" VECTOR__XXX
+ SG_ debug_sense_suspy m2 : 24|1@1+ (1,0) [0|1] "" VECTOR__XXX
+ SG_ debug_hydraulic_press m3 : 24|1@1+ (1,0) [0|1] "" VECTOR__XXX
+
+BO_ 504 SDOEBS: 7 EBS
+ SG_ opcode                   : 0|8@1+ (1,0) [0|255] ""  VECTOR__XXX
+ SG_ var_id M                 : 8|10@1+ (1,0) [0|1023] "" VECTOR__XXX
+ SG_ flags                    : 18|6@1+ (1,0) [0|63] ""  VECTOR__XXX
+ SG_ dbc_hash m0              : 24|32@1+ (1,0) [0|0] "" VECTOR__XXX
+ SG_ tank_press_min m1        : 24|32@1+ (1,0) [0|0] "bar" VECTOR__XXX
+ SG_ tank_press_max m2        : 24|32@1+ (1,0) [0|0] "bar" VECTOR__XXX
+ SG_ brake_press_front m3     : 24|32@1+ (1,0) [0|0] "bar" VECTOR__XXX
+ SG_ brake_press_rear m4      : 24|32@1+ (1,0) [0|0] "bar" VECTOR__XXX
+ SG_ mult_plausib_front m5    : 24|32@1+ (1,0) [0|0] "" VECTOR__XXX
+ SG_ mult_plausib_rear m6     : 24|32@1+ (1,0) [0|0] "" VECTOR__XXX
+
+BO_ 505 SDOBMSLV: 7 BMSLV
+ SG_ opcode                   : 0|8@1+ (1,0) [0|255] ""  VECTOR__XXX
+ SG_ var_id M                 : 8|10@1+ (1,0) [0|1023] "" VECTOR__XXX
+ SG_ flags                    : 18|6@1+ (1,0) [0|63] ""  VECTOR__XXX
+ SG_ dbc_hash m0              : 24|32@1+ (1,0) [0|0] "" VECTOR__XXX
+ SG_ over_voltage m1          : 24|32@1+ (1,0) [0|0] "mV" VECTOR__XXX
+ SG_ under_voltage m2         : 24|32@1+ (1,0) [0|0] "mV" VECTOR__XXX
+ SG_ over_temperature m3      : 24|32@1+ (1,0) [0|0] "C" VECTOR__XXX
+ SG_ under_temperature m4     : 24|32@1+ (1,0) [0|0] "C" VECTOR__XXX
+ SG_ balancing_voltage m5     : 24|32@1+ (1,0) [0|0] "mV" VECTOR__XXX
+ SG_ balancing_on m6          : 24|1@1+ (1,0) [0|0] "" VECTOR__XXX
+ SG_ display_all_values m7    : 24|1@1+ (1,0) [0|0] "" VECTOR__XXX
+
+BO_ 506 SDOMCUSW: 7 MCU
+ SG_ opcode                   : 0|8@1+ (1,0) [0|255] ""  VECTOR__XXX
+ SG_ var_id M                 : 8|10@1+ (1,0) [0|1023] "" VECTOR__XXX
+ SG_ flags                    : 18|6@1+ (1,0) [0|63] ""  VECTOR__XXX
+ SG_ dbc_hash m0              : 24|32@1+ (1,0) [0|0] "" VECTOR__XXX
+ SG_ d_offset_throttle_0 m1   : 24|8@1+ (1,0) [0|100] "%" VECTOR__XXX
+ SG_ d_offset_throttle_100 m2 : 24|8@1+ (1,0) [0|100] "%" VECTOR__XXX
+ SG_ d_offset_brake_0 m3      : 24|8@1+ (1,0) [0|100] "%" VECTOR__XXX
+ SG_ d_offset_brake_100 m5    : 24|8@1+ (1,0) [0|100] "%" VECTOR__XXX
+
+BO_ 507 SDOMCUDV: 7 MCU
+ SG_ opcode                   : 0|8@1+ (1,0) [0|255] ""  VECTOR__XXX
+ SG_ var_id M                 : 8|10@1+ (1,0) [0|1023] "" VECTOR__XXX
+ SG_ flags                    : 18|6@1+ (1,0) [0|63] ""  VECTOR__XXX
+ SG_ dbc_hash m0              : 24|32@1+ (1,0) [0|0] "" VECTOR__XXX
+ SG_ dv_speed_limit_ms m1      : 24|32@1+ (1,0) [0|50] "m/s" VECTOR__XXX
+ SG_ tv_on m2                 : 24|1@1+ (1,0) [0|1] "" VECTOR__XXX
+ SG_ tc_strat m3              : 24|8@1+ (1,0) [0|5] "" VECTOR__XXX
+ SG_ max_pos_torque m4        : 24|32@1+ (1,0) [0|30] "Nm" VECTOR__XXX
+ SG_ max_regen_torque m5      : 24|32@1+ (1,0) [0|30] "Nm" VECTOR__XXX
+ SG_ max_regen_current m6     : 24|32@1+ (1,0) [0|200] "A" VECTOR__XXX
+ SG_ max_power_w m7           : 24|32@1+ (1,0) [0|78000] "W" VECTOR__XXX
+ SG_ embdv_always_on m8       : 24|1@1+ (1,0) [0|1] "" VECTOR__XXX
+
+BO_ 508 SDOMCUVD: 7 MCU
+ SG_ opcode                     : 0|8@1+ (1,0) [0|255] ""  VECTOR__XXX
+ SG_ var_id M                   : 8|10@1+ (1,0) [0|1023] "" VECTOR__XXX
+ SG_ flags                      : 18|6@1+ (1,0) [0|63] ""  VECTOR__XXX
+ SG_ dbc_hash m0                : 24|32@1+ (1,0) [0|0] "" VECTOR__XXX
+ SG_ reset m1                   : 24|1@1+ (1,0) [0|1] "" VECTOR__XXX
+ SG_ dms_world_mu m2            : 24|8@1+ (0.05,0) [0|2] "" VECTOR__XXX
+ SG_ m_torque_mapping m3        : 24|8@1+ (1,0) [0|2] "" VECTOR__XXX
+ SG_ d_throttle_map_exp m4      : 24|8@1+ (0.1,0) [0|1] "" VECTOR__XXX
+ SG_ d_brake_map_exp m5         : 24|8@1+ (0.1,0) [0|1] "" VECTOR__XXX
+ SG_ ms_t_max m6                : 24|8@1+ (0.5,0) [0|21] "Nm" VECTOR__XXX
+ SG_ ms_pe_lim m7               : 24|8@1+ (1000,0) [0|80000] "W" VECTOR__XXX
+ SG_ dms_acc_t_rep m8           : 24|8@1+ (0.05,0) [0.5|1] "" VECTOR__XXX
+ SG_ ms_reg_i_max m9            : 24|8@1+ (5,0) [0|200] "A" VECTOR__XXX
+ SG_ ms_reg_t_max m10           : 24|8@1+ (0.5,0) [0|21] "Nm" VECTOR__XXX
+ SG_ d_brake_t_rep m11          : 24|8@1+ (0.05,0) [0.5|1] "" VECTOR__XXX
+ SG_ dm_yaw_moment_limit m12    : 24|8@1+ (50,0) [0|3500] "Nm" VECTOR__XXX
+ SG_ dms_target_ug m13          : 24|8@1+ (0.01,0) [0.01|1] "" VECTOR__XXX
+ SG_ ms_ymc_disable_at_high_speed m14 : 24|1@1+ (1,0) [0|1] "" VECTOR__XXX
+ SG_ ms_tc_strat m15            : 24|8@1+ (1,0) [0|5] "" VECTOR__XXX
+ SG_ der_enabled m16            : 24|1@1+ (1,0) [0|1] "" VECTOR__XXX
+ SG_ v_cell_lim m17             : 24|16@1+ (0.01,0) [2|4] "V" VECTOR__XXX
+ SG_ v_cell_lim_max m18         : 24|16@1+ (0.01,0) [2|5] "V" VECTOR__XXX
+ SG_ ms_tv_enabled m19          : 24|1@1+ (1,0) [0|1] "" VECTOR__XXX
+ SG_ ms_regen_active m20        : 24|1@1+ (1,0) [0|1] "" VECTOR__XXX
+ SG_ ms_tc_mult m21             : 24|8@1+ (0.1,0) [0.1|5] "" VECTOR__XXX
+
+BO_ 520 CurrentParameter: 8 MCU
+ SG_ char_0 : 0|8@1+ (1,0) [0|255] "" SW
+ SG_ char_1 : 8|8@1+ (1,0) [0|255] "" SW
+ SG_ char_2 : 16|8@1+ (1,0) [0|255] "" SW
+ SG_ char_3 : 24|8@1+ (1,0) [0|255] "" SW
+ SG_ char_4 : 32|8@1+ (1,0) [0|255] "" SW
+ SG_ char_5 : 40|8@1+ (1,0) [0|255] "" SW
+ SG_ char_6 : 48|8@1+ (1,0) [0|255] "" SW
+ SG_ char_7 : 56|8@1+ (1,0) [0|255] "" SW
+
+BO_ 521 CurrentValue: 8 MCU
+ SG_ char_0 : 0|8@1+ (1,0) [0|255] "" SW
+ SG_ char_1 : 8|8@1+ (1,0) [0|255] "" SW
+ SG_ char_2 : 16|8@1+ (1,0) [0|255] "" SW
+ SG_ char_3 : 24|8@1+ (1,0) [0|255] "" SW
+ SG_ char_4 : 32|8@1+ (1,0) [0|255] "" SW
+ SG_ char_5 : 40|8@1+ (1,0) [0|255] "" SW
+ SG_ char_6 : 48|8@1+ (1,0) [0|255] "" SW
+ SG_ char_7 : 56|8@1+ (1,0) [0|255] "" SW
+
+BO_ 522 LeftInfoWord: 8 MCU
+ SG_ char_0 : 0|7@1+ (1,0) [0|127] "" SW
+ SG_ char_1 : 7|7@1+ (1,0) [0|127] "" SW
+ SG_ char_2 : 14|7@1+ (1,0) [0|127] "" SW
+ SG_ char_3 : 21|7@1+ (1,0) [0|127] "" SW
+ SG_ char_4 : 28|7@1+ (1,0) [0|127] "" SW
+ SG_ char_5 : 35|7@1+ (1,0) [0|127] "" SW
+ SG_ char_6 : 42|7@1+ (1,0) [0|127] "" SW
+ SG_ char_7 : 49|7@1+ (1,0) [0|127] "" SW
+ SG_ clear : 56|1@1+ (1,0) [0|1] "" SW
+ SG_ type : 57|2@1+ (1,0) [0|2] "" SW
+
+BO_ 523 RightInfoWord: 8 MCU
+ SG_ char_0 : 0|7@1+ (1,0) [0|127] "" SW
+ SG_ char_1 : 7|7@1+ (1,0) [0|127] "" SW
+ SG_ char_2 : 14|7@1+ (1,0) [0|127] "" SW
+ SG_ char_3 : 21|7@1+ (1,0) [0|127] "" SW
+ SG_ char_4 : 28|7@1+ (1,0) [0|127] "" SW
+ SG_ char_5 : 35|7@1+ (1,0) [0|127] "" SW
+ SG_ char_6 : 42|7@1+ (1,0) [0|127] "" SW
+ SG_ char_7 : 49|7@1+ (1,0) [0|127] "" SW
+ SG_ clear : 56|1@1+ (1,0) [0|1] "" SW
+ SG_ type : 57|2@1+ (1,0) [0|2] "" SW
+
+BO_ 519 SFrace_Data1: 8 SFrace
+ SG_ Dist : 39|32@0+ (0.001,0) [0|4.29497e+06] "m" SFrace
+ SG_ Vel : 23|16@0+ (0.036,0) [0|400] "km/h" SFrace
+ SG_ Timestamp : 7|16@0+ (1,0) [0|65535] "" SFrace
+
+BO_ 524 SFrace_Data2: 6 SFrace
+ SG_ Angle : 39|16@0- (0.01,0) [-45|45] "°" SFrace
+ SG_ VelY : 23|16@0- (0.036,0) [-100|100] "km/h" SFrace
+ SG_ VelX : 7|16@0+ (0.036,0) [0|400] "km/h" SFrace
+
+BO_ 525 SFrace_Info: 8 SFrace
+ SG_ FilterSetting : 63|7@0+ (1,0) [0|127] "" SFrace
+ SG_ FilterType : 56|1@0+ (1,0) [0|1] "" SFrace
+ SG_ PowerOK : 55|1@0+ (1,0) [0|1] "" SFrace
+ SG_ CurrentRegOnOff : 54|1@0+ (1,0) [0|1] "" SFrace
+ SG_ BusOff : 52|1@0+ (1,0) [0|1] "" SFrace
+ SG_ TempOK : 51|1@0+ (1,0) [0|1] "" SFrace
+ SG_ SensorOK : 50|1@0+ (1,0) [0|1] "" SFrace
+ SG_ FilerON : 49|1@0+ (1,0) [0|1] "" SFrace
+ SG_ StSt : 48|1@0+ (1,0) [0|1] "" SFrace
+ SG_ CurrLED : 47|8@0+ (0.01,0) [0|2.55] "A" SFrace
+ SG_ TempSens : 39|8@0- (1,0) [-128|127] "°C" SFrace
+ SG_ SerialNo : 7|32@0+ (1,0) [0|0] "" SFrace
+
+BO_ 529 R_PDO1_RES: 8 MCU
+ SG_ data : 0|64@1+ (1,0) [0|0] "" RES
+
+BO_ 530 EBSSensing: 1 EBS
+ SG_ valves_powered : 0|1@1+ (1,0) [0|1] "" MCU
+ SG_ wdo : 1|1@1+ (1,0) [0|1] "alive" MCU
+
+BO_ 531 ASMS: 1 EBS
+ SG_ asms_sense : 0|1@1+ (1,0) [0|1] "on" MCU, EMB, TCU
+
+BO_ 532 EBSdebug : 6 EBS
+ SG_ can_ok : 0|1@1+ (1,0) [0|1] "ok" VECTOR__XXX
+ SG_ missing_mcu : 1|1@1+ (1,0) [0|1] "ok" VECTOR__XXX
+ SG_ missing_smuf : 2|1@1+ (1,0) [0|1] "ok" VECTOR__XXX
+ SG_ missing_smur : 3|1@1+ (1,0) [0|1] "ok" VECTOR__XXX
+ SG_ consistency_ok : 4|1@1+ (1,0) [0|1] "ok" VECTOR__XXX
+ SG_ coherency_ok : 5|1@1+ (1,0) [0|1] "ok" VECTOR__XXX
+ SG_ pneumPress_ok : 6|1@1+ (1,0) [0|1] "ok" VECTOR__XXX
+ SG_ taskMonitor : 7|3@1+ (1,0) [0|15] "failed_task" VECTOR__XXX
+ SG_ initial_checkup_passed : 10|1@1+ (1,0) [0|1] "ok" VECTOR__XXX
+ SG_ flipflop_status : 11|2@1+ (1,0) [0|3] "" VECTOR__XXX
+ SG_ flipflop_phase : 13|3@1+ (1,0) [0|7] "" VECTOR__XXX
+ SG_ brake1_engaged : 16|1@1+ (1,0) [0|1] "" VECTOR__XXX
+ SG_ brake2_engaged : 17|1@1+ (1,0) [0|1] "" VECTOR__XXX
+ SG_ wd_check_status : 18|2@1+ (1,0) [0|3] "" VECTOR__XXX
+ SG_ sense_ASnode_relay_input : 20|1@1+ (1,0) [0|1] "" VECTOR__XXX
+ SG_ adc_valves_raw : 21|12@1+ (1,0) [0|4095] "" VECTOR__XXX
+ SG_ adc_sdc_raw : 33|12@1+ (1,0) [0|4095] "" VECTOR__XXX
+
+BO_ 535 CarSpeed: 2 MCU
+ SG_ car_speed : 0|16@1- (0.1,0) [0|0] "m/s" EBS
+
+BO_ 540 BMSLVVoltage: 8 BMSLV
+ SG_ max_lv : 0|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ min_lv : 16|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ avg_lv : 32|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ tot_lv : 48|16@1+ (0.01,0) [0|100] "V" MCU, TCU
+
+BO_ 541 BMSHVVoltage: 8 BMSHV
+ SG_ max_hv : 0|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ min_hv : 16|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ avg_hv : 32|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ tot_hv : 48|16@1+ (0.01,0) [0|655] "V" MCU, TCU
+
+BO_ 542 BMSLVSoC: 5 BMSLV
+ SG_ current_lv : 0|16@1- (0.01,0) [0|0] "A" MCU,TCU
+ SG_ remaining_energy : 16|16@1+ (0.1,0) [0|648] "Wh" MCU,TCU
+ SG_ soc_percentage : 32|8@1+ (1,0) [0|100] "%" MCU,TCU
+
+BO_ 544 BMSLVTemp: 4 BMSLV
+ SG_ max_temp_lv : 0|10@1+ (0.1,0) [0|0] "C" MCU, TCU
+ SG_ min_temp_lv : 10|10@1+ (0.1,0) [0|0] "C" MCU
+ SG_ avg_temp_lv : 20|10@1+ (0.1,0) [0|0] "C" MCU, TCU
+ SG_ fault_temp_lv : 30|1@1+ (1,0) [0|0] "FAULT" MCU
+
+BO_ 545 BMSHVTemp: 4 BMSHV
+ SG_ max_temp_hv : 0|10@1+ (0.1,0) [0|0] "C" MCU, TCU
+ SG_ min_temp_hv : 10|10@1+ (0.1,0) [0|0] "C" MCU
+ SG_ avg_temp_hv : 20|10@1+ (0.1,0) [0|0] "C" MCU, TCU
+ SG_ fault_temp_hv : 30|1@1+ (1,0) [0|0] "FAULT" MCU
+
+BO_ 550 WaterTemp: 5 SMUR
+ SG_ pt100_pre_rl : 0|10@1+ (0.1,0) [0|100] "°C" TCU
+ SG_ pt100_post_rl : 10|10@1+ (0.1,0) [0|100] "°C" TCU
+ SG_ pt100_pre_rr : 20|10@1+ (0.1,0) [0|100] "°C" TCU
+ SG_ pt100_post_rr : 30|10@1+ (0.1,0) [0|100] "°C" TCU
+
+BO_ 551 WaterDebugTemp: 6 SMUR
+ SG_ raw_pt100_pre_rl : 0|12@1+ (1,0) [0|4095] "" VECTOR__XXX
+ SG_ raw_pt100_post_rl : 12|12@1+ (1,0) [0|4095] "" VECTOR__XXX
+ SG_ raw_pt100_pre_rr : 24|12@1+ (1,0) [0|4095] "" VECTOR__XXX
+ SG_ raw_pt100_post_rr : 36|12@1+ (1,0) [0|4095] "" VECTOR__XXX
+
+BO_ 552 PumpsTemp: 2 SMUF
+ SG_ NTC_pump_right : 0|8@1+ (1,0) [0|100] "°C" TCU
+ SG_ NTC_pump_left : 8|8@1+ (1,0) [0|100] "°C" TCU
+
+BO_ 553 PumpsDebugTemp: 3 SMUF
+ SG_ raw_NTC_pump_right : 0|12@1+ (1,0) [0|4095] "" VECTOR__XXX
+ SG_ raw_NTC_pump_left : 12|12@1+ (1,0) [0|4095] "" VECTOR__XXX
+
+BO_ 560 CarSettings: 6 MCU
+ SG_ sett_max_regen : 0|8@1+ (1,0) [0|200] "A" SW, TCU
+ SG_ sett_max_power : 8|8@1+ (1,0) [0|78] "kW" SW, TCU
+ SG_ sett_max_speed : 16|8@1+ (1,0) [0|0] "km/h" SW, TCU
+ SG_ sett_max_wheel_speed : 24|8@1+ (100,0) [0|0] "rpm" SW, TCU
+ SG_ sett_max_pos_torque : 32|6@1+ (1,0) [0|0] "Nm" SW, TCU
+ SG_ sett_max_neg_torque : 38|6@1+ (1,0) [0|0] "Nm" SW, TCU
+ SG_ strat : 44|4@1+ (1,0) [0|9] "" SW, TCU
+
+BO_ 570 VHMSMUF: 8 SMUF
+ SG_ frame_tag M : 0|8@1+ (1,0) [0|255] "" VECTOR__XXX
+ SG_ sequence : 8|8@1+ (1,0) [0|255] "" VECTOR__XXX
+ SG_ layout_version m16 : 16|8@1+ (1,0) [0|255] "" VECTOR__XXX
+ SG_ header_fragment_count m16 : 24|8@1+ (1,0) [0|255] "" VECTOR__XXX
+ SG_ header_bitmap_data m16 : 32|32@1+ (1,0) [0|4294967295] "" VECTOR__XXX
+ SG_ fragment_index m17 : 16|8@1+ (1,0) [0|255] "" VECTOR__XXX
+ SG_ data_fragment_count m17 : 24|8@1+ (1,0) [0|255] "" VECTOR__XXX
+ SG_ data_bitmap_data m17 : 32|32@1+ (1,0) [0|4294967295] "" VECTOR__XXX
+
+BO_ 571 VHMSMUR: 8 SMUR
+ SG_ frame_tag M : 0|8@1+ (1,0) [0|255] "" VECTOR__XXX
+ SG_ sequence : 8|8@1+ (1,0) [0|255] "" VECTOR__XXX
+ SG_ layout_version m16 : 16|8@1+ (1,0) [0|255] "" VECTOR__XXX
+ SG_ header_fragment_count m16 : 24|8@1+ (1,0) [0|255] "" VECTOR__XXX
+ SG_ header_bitmap_data m16 : 32|32@1+ (1,0) [0|4294967295] "" VECTOR__XXX
+ SG_ fragment_index m17 : 16|8@1+ (1,0) [0|255] "" VECTOR__XXX
+ SG_ data_fragment_count m17 : 24|8@1+ (1,0) [0|255] "" VECTOR__XXX
+ SG_ data_bitmap_data m17 : 32|32@1+ (1,0) [0|4294967295] "" VECTOR__XXX
+
+BO_ 740 TempMotor: 8 MCU
+ SG_ temp_motor_fl : 0|16@1- (0.1,0) [0|0] "C" SW, PCU
+ SG_ temp_motor_fr : 16|16@1- (0.1,0) [0|0] "C" SW, PCU
+ SG_ temp_motor_rl : 32|16@1- (0.1,0) [0|0] "C" SW, PCU
+ SG_ temp_motor_rr : 48|16@1- (0.1,0) [0|0] "C" SW, PCU
+
+BO_ 741 TempIgbt: 8 MCU
+ SG_ temp_igbt_fl : 0|16@1- (0.1,0) [0|0] "C" SW, PCU
+ SG_ temp_igbt_fr : 16|16@1- (0.1,0) [0|0] "C" SW, PCU
+ SG_ temp_igbt_rl : 32|16@1- (0.1,0) [0|0] "C" SW, PCU
+ SG_ temp_igbt_rr : 48|16@1- (0.1,0) [0|0] "C" SW, PCU
+
+BO_ 742 TempInverter: 8 MCU
+ SG_ temp_inverter_fl : 0|16@1- (0.1,0) [0|0] "C" SW, PCU
+ SG_ temp_inverter_fr : 16|16@1- (0.1,0) [0|0] "C" SW, PCU
+ SG_ temp_inverter_rl : 32|16@1- (0.1,0) [0|0] "C" SW, PCU
+ SG_ temp_inverter_rr : 48|16@1- (0.1,0) [0|0] "C" SW, PCU
+
+BO_ 750 PCUSenseDcdc: 4 PCU
+ SG_ inverter : 0|10@1+ (0.025,0) [0|0] "A" TCU
+ SG_ v48 : 14|14@1+ (0.01,0) [0|0] "V" TCU
+
+BO_ 751 PCUSenseUtilities: 6 PCU
+ SG_ pump_l : 0|8@1+ (0.025,0) [0|0] "A" TCU
+ SG_ pump_r : 8|8@1+ (0.025,0) [0|0] "A" TCU
+ SG_ fanrad_l : 16|8@1+ (0.025,0) [0|0] "A" TCU
+ SG_ fanrad_r : 24|8@1+ (0.025,0) [0|0] "A" TCU
+ SG_ fanbatt_l : 32|8@1+ (0.025,0) [0|0] "A" TCU
+ SG_ fanbatt_r : 40|8@1+ (0.025,0) [0|0] "A" TCU
+
+BO_ 752 PCUSenseDv: 3 PCU
+ SG_ steeract : 0|9@1+ (0.05,0) [0|0] "A" TCU
+ SG_ dv_utilities : 9|6@1+ (0.05,0) [0|0] "A" TCU
+ SG_ embedded : 15|9@1+ (0.05,0) [0|0] "A" TCU
+
+BO_ 753 PCUDebugSenseDcdc: 3 PCU
+ SG_ raw_inverter : 0|12@1+ (1,0) [0|4096] "" VECTOR__XXX
+ SG_ raw_v48 : 12|12@1+ (1,0) [0|4096] "" VECTOR__XXX
+
+BO_ 754 PCUDebugSenseUtilities1: 3 PCU
+ SG_ raw_pump_l : 0|12@1+ (1,0) [0|4096] "" VECTOR__XXX
+ SG_ raw_pump_r : 12|12@1+ (1,0) [0|4096] "" VECTOR__XXX
+
+BO_ 755 PCUDebugSenseUtilities2: 6 PCU
+ SG_ raw_fanrad_l : 0|12@1+ (1,0) [0|4096] "" VECTOR__XXX
+ SG_ raw_fanrad_r : 12|12@1+ (1,0) [0|4096] "" VECTOR__XXX
+ SG_ raw_fanbatt_l : 24|12@1+ (1,0) [0|4096] "" VECTOR__XXX
+ SG_ raw_fanbatt_r : 36|12@1+ (1,0) [0|4096] "" VECTOR__XXX
+
+BO_ 756 PCUDebugSenseDv: 5 PCU
+ SG_ raw_steeract : 0|12@1+ (1,0) [0|4096] "" VECTOR__XXX
+ SG_ raw_dv_utilities : 12|12@1+ (1,0) [0|4096] "" VECTOR__XXX
+ SG_ raw_embedded : 24|12@1+ (1,0) [0|4096] "" VECTOR__XXX
+
+BO_ 760 BMSLVCell1: 8 BMSLV
+ SG_ cell_0 : 0|16@1+ (0.1,0) [0|0] "mV" TCU
+ SG_ cell_1 : 16|16@1+ (0.1,0) [0|0] "mV" TCU
+ SG_ cell_2 : 32|16@1+ (0.1,0) [0|0] "mV" TCU
+ SG_ cell_3 : 48|16@1+ (0.1,0) [0|0] "mV" TCU
+
+BO_ 761 BMSLVCell2: 8 BMSLV
+ SG_ cell_4 : 0|16@1+ (0.1,0) [0|0] "mV" TCU
+ SG_ cell_5 : 16|16@1+ (0.1,0) [0|0] "mV" TCU
+ SG_ cell_6 : 32|16@1+ (0.1,0) [0|0] "mV" TCU
+ SG_ cell_7 : 48|16@1+ (0.1,0) [0|0] "mV" TCU
+
+BO_ 762 BMSLVCell3: 8 BMSLV
+ SG_ cell_8 : 0|16@1+ (0.1,0) [0|0] "mV" TCU
+ SG_ cell_9 : 16|16@1+ (0.1,0) [0|0] "mV" TCU
+ SG_ cell_10 : 32|16@1+ (0.1,0) [0|0] "mV" TCU
+ SG_ cell_11 : 48|16@1+ (0.1,0) [0|0] "mV" TCU
+
+BO_ 763 BMSLVTemps1: 8 BMSLV
+ SG_ temp_0 : 0|16@1+ (0.1,0) [0|0] "C" TCU
+ SG_ temp_1 : 16|16@1+ (0.1,0) [0|0] "C" TCU
+ SG_ temp_2 : 32|16@1+ (0.1,0) [0|0] "C" TCU
+ SG_ temp_3 : 48|16@1+ (0.1,0) [0|0] "C" TCU
+
+BO_ 764 BMSLVTemps2: 8 BMSLV
+ SG_ temp_4 : 0|16@1+ (0.1,0) [0|0] "C" TCU
+ SG_ temp_5 : 16|16@1+ (0.1,0) [0|0] "C" TCU
+ SG_ temp_6 : 32|16@1+ (0.1,0) [0|0] "C" TCU
+ SG_ temp_7 : 48|16@1+ (0.1,0) [0|0] "C" TCU
+
+BO_ 765 BMSLVTemps3: 8 BMSLV
+ SG_ temp_8 : 0|16@1+ (0.1,0) [0|0] "C" TCU
+ SG_ temp_9 : 16|16@1+ (0.1,0) [0|0] "C" TCU
+ SG_ temp_10 : 32|16@1+ (0.1,0) [0|0] "C" TCU
+ SG_ temp_11 : 48|16@1+ (0.1,0) [0|0] "C" TCU
+
+BO_ 770 SMUFSenseSusp: 3 SMUF
+ SG_ suspy_fr : 0|12@1+ (0.1,0) [0|80] "mm" TCU
+ SG_ suspy_fl : 12|12@1+ (0.1,0) [0|80] "mm" TCU
+
+BO_ 771 SMURSenseSusp: 3 SMUR
+ SG_ suspy_rr : 0|12@1+ (0.1,0) [0|80] "mm" TCU
+ SG_ suspy_rl : 12|12@1+ (0.1,0) [0|80] "mm" TCU
+
+BO_ 772 SMUFDebugSenseSusp: 3 SMUF
+ SG_ raw_suspy_fr : 0|12@1+ (1,0) [0|4095] "" VECTOR__XXX
+ SG_ raw_suspy_fl : 12|12@1+ (1,0) [0|4095] "" VECTOR__XXX
+
+BO_ 773 SMURDebugSenseSusp: 3 SMUR
+ SG_ raw_suspy_rr : 0|12@1+ (1,0) [0|4095] "" VECTOR__XXX
+ SG_ raw_suspy_rl : 12|12@1+ (1,0) [0|4095] "" VECTOR__XXX
+
+BO_ 774 Estensimetraggio1: 5 SMUR
+ SG_ raw_adc_1 : 0|12@1+ (1,0) [0|4095] "" VECTOR__XXX
+ SG_ raw_adc_2 : 12|12@1+ (1,0) [0|4095] "" VECTOR__XXX
+ SG_ raw_adc_3 : 24|12@1+ (1,0) [0|4095] "" VECTOR__XXX
+
+BO_ 775 Estensimetraggio2: 5 SMUR
+ SG_ raw_adc_4 : 0|12@1+ (1,0) [0|4095] "" VECTOR__XXX
+ SG_ raw_adc_5 : 12|12@1+ (1,0) [0|4095] "" VECTOR__XXX
+ SG_ raw_adc_6 : 24|12@1+ (1,0) [0|4095] "" VECTOR__XXX
+
+BO_ 780 SMUFDebugSense: 8 SMUF
+ SG_ raw_brake : 0|12@1+ (1,0) [0|4095] "" VECTOR__XXX
+ SG_ raw_apps_1 : 12|12@1+ (1,0) [0|4095] "" VECTOR__XXX
+ SG_ raw_apps_2 : 24|12@1+ (1,0) [0|4095] "" VECTOR__XXX
+ SG_ raw_steering : 48|12@1+ (1,0) [0|4095] "" VECTOR__XXX
+
+BO_ 781 SMURDebugSense: 2 SMUR
+ SG_ raw_brake_2 : 0|12@1+ (1,0) [0|4095] "" VECTOR__XXX
+
+BO_ 790 SMUFDebugHydraulicPress: 2 SMUF
+ SG_ raw_hydraulic_front : 0|12@1+ (1,0) [0|4095] "" VECTOR__XXX
+
+BO_ 791 SMURDebugHydraulicPress: 2 SMUR
+ SG_ raw_hydraulic_rear : 0|12@1+ (1,0) [0|4095] "" VECTOR__XXX
+
+BO_ 800 SMUFDebugPneumaticPress: 3 SMUF
+ SG_ raw_left_tank : 0|12@1+ (1,0) [0|4095] "" VECTOR__XXX
+ SG_ raw_right_tank : 12|12@1+ (1,0) [0|4095] "" VECTOR__XXX
+
+BO_ 810 DVLog: 5 EMB
+ SG_ lap_counter : 0|4@1+ (1,0) [0|0] "" TCU
+ SG_ cones_count_actual : 4|8@1+ (1,0) [0|0] "" TCU
+ SG_ cones_count_all : 12|17@1+ (1,0) [0|0] "" TCU
+ SG_ speed_target : 29|11@1+ (0.025,0) [0|0] "m/s" TCU
+
+BO_ 820 GPSPosition: 8 MCU
+ SG_ latitude : 0|32@1- (0.0000001,0) [-90|90] "deg" TCU, EMB
+ SG_ longitude : 32|32@1- (0.0000001,0) [-180|180] "deg" TCU, EMB
+
+BO_ 821 GPSMotion: 8 MCU
+ SG_ speed : 0|16@1+ (0.01,0) [0|200] "m/s" TCU, EMB
+ SG_ course : 16|16@1+ (0.01,0) [0|360] "deg" TCU, EMB
+ SG_ vehicle_heading : 32|16@1+ (0.01,0) [0|360] "deg" TCU, EMB
+ SG_ altitude_msl : 48|16@1- (0.1,0) [-1000|10000] "m" TCU, EMB
+
+BO_ 822 GPSFix: 8 MCU
+ SG_ satellites_used : 0|8@1+ (1,0) [0|99] "" TCU, EMB
+ SG_ satellites_in_view : 8|8@1+ (1,0) [0|99] "" TCU, EMB
+ SG_ fix_quality : 16|4@1+ (1,0) [0|8] "" TCU, EMB
+ SG_ fix_mode : 20|2@1+ (1,0) [0|3] "" TCU, EMB
+ SG_ nav_fix_type : 22|3@1+ (1,0) [0|5] "" TCU, EMB
+ SG_ protocol : 25|2@1+ (1,0) [0|2] "" TCU, EMB
+ SG_ valid : 27|1@1+ (1,0) [0|1] "" TCU, EMB
+ SG_ has_position : 28|1@1+ (1,0) [0|1] "" TCU, EMB
+ SG_ has_speed : 29|1@1+ (1,0) [0|1] "" TCU, EMB
+ SG_ has_course : 30|1@1+ (1,0) [0|1] "" TCU, EMB
+ SG_ has_ubx_nav_pvt : 31|1@1+ (1,0) [0|1] "" TCU, EMB
+ SG_ hdop : 32|16@1+ (0.01,0) [0|100] "" TCU, EMB
+ SG_ horizontal_accuracy : 48|16@1+ (0.01,0) [0|655.35] "m" TCU, EMB
+
+BO_ 830 RPM: 8 MCU
+ SG_ actual_speed_fl : 0|16@1- (1,0) [0|0] "rpm" EMB
+ SG_ actual_speed_fr : 16|16@1- (1,0) [0|0] "rpm" EMB
+ SG_ actual_speed_rl : 32|16@1- (1,0) [0|0] "rpm" EMB
+ SG_ actual_speed_rr : 48|16@1- (1,0) [0|0] "rpm" EMB
+
+BO_ 850 CoolingSetpointLog: 6 PCU
+ SG_ perc_pumpl : 0|8@1+ (1,0) [0|100] " %" VECTOR__XXX
+ SG_ perc_pumpr : 8|8@1+ (1,0) [0|100] " %" VECTOR__XXX
+ SG_ perc_fanbattr : 16|8@1+ (1,0) [0|100] " %" VECTOR__XXX
+ SG_ perc_fanbattl : 24|8@1+ (1,0) [0|100] " %" VECTOR__XXX
+ SG_ perc_fanradl : 32|8@1+ (1,0) [0|100] " %" VECTOR__XXX
+ SG_ perc_fanradr : 40|8@1+ (1,0) [0|100] " %" VECTOR__XXX
+
+BO_ 855 TVErrTrace: 2 MCU
+ SG_ flags : 0|12@1+ (1,0) [0|0] "" VECTOR__XXX
+
+BO_ 860 TVDebug1: 8 MCU
+ SG_ yrref : 0|32@1+ (1,0) [0|0] "rad/s" VECTOR__XXX
+ SG_ yawmomentrequest : 32|32@1+ (1,0) [0|0] "nm" VECTOR__XXX
+
+BO_ 861 TVDebug2: 8 MCU
+ SG_ motors_derating_fl : 0|8@1+ (0.1,0) [0|25.5] "Nm" VECTOR__XXX
+ SG_ motors_derating_fr : 8|8@1+ (0.1,0) [0|25.5] "Nm" VECTOR__XXX
+ SG_ motors_derating_rl : 16|8@1+ (0.1,0) [0|25.5] "Nm" VECTOR__XXX
+ SG_ motors_derating_rr : 24|8@1+ (0.1,0) [0|25.5] "Nm" VECTOR__XXX
+ SG_ cl_yaw_moment_request : 32|32@1+ (1,0) [0|0] "Nm" VECTOR__XXX
+
+BO_ 862 TVDebug3: 8 MCU
+ SG_ vyms : 0|32@1+ (1,0) [0|0] "m/s" VECTOR__XXX
+ SG_ ol_yaw_moment_request : 32|32@1+ (1,0) [0|0] "Nm" VECTOR__XXX
+
+BO_ 900 BMSHVCell1: 8 HV
+ SG_ cell_hv_0 : 0|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_1 : 16|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_2 : 32|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_3 : 48|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+
+BO_ 901 BMSHVCell2: 8 HV
+ SG_ cell_hv_4 : 0|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_5 : 16|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_6 : 32|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_7 : 48|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+
+BO_ 902 BMSHVCell3: 8 HV
+ SG_ cell_hv_8 : 0|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_9 : 16|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_10 : 32|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_11 : 48|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+
+BO_ 903 BMSHVCell4: 8 HV
+ SG_ cell_hv_12 : 0|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_13 : 16|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_14 : 32|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_15 : 48|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+
+BO_ 904 BMSHVCell5: 8 HV
+ SG_ cell_hv_16 : 0|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_17 : 16|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_18 : 32|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_19 : 48|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+
+BO_ 905 BMSHVCell6: 8 HV
+ SG_ cell_hv_20 : 0|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_21 : 16|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_22 : 32|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_23 : 48|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+
+BO_ 906 BMSHVCell7: 8 HV
+ SG_ cell_hv_24 : 0|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_25 : 16|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_26 : 32|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_27 : 48|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+
+BO_ 907 BMSHVCell8: 8 HV
+ SG_ cell_hv_28 : 0|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_29 : 16|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_30 : 32|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_31 : 48|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+
+BO_ 908 BMSHVCell9: 8 HV
+ SG_ cell_hv_32 : 0|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_33 : 16|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_34 : 32|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_35 : 48|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+
+BO_ 909 BMSHVCell10: 8 HV
+ SG_ cell_hv_36 : 0|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_37 : 16|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_38 : 32|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_39 : 48|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+
+BO_ 910 BMSHVCell11: 8 HV
+ SG_ cell_hv_40 : 0|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_41 : 16|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_42 : 32|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_43 : 48|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+
+BO_ 911 BMSHVCell12: 8 HV
+ SG_ cell_hv_44 : 0|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_45 : 16|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_46 : 32|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_47 : 48|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+
+BO_ 912 BMSHVCell13: 8 HV
+ SG_ cell_hv_48 : 0|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_49 : 16|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_50 : 32|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_51 : 48|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+
+BO_ 913 BMSHVCell14: 8 HV
+ SG_ cell_hv_52 : 0|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_53 : 16|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_54 : 32|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_55 : 48|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+
+BO_ 914 BMSHVCell15: 8 HV
+ SG_ cell_hv_56 : 0|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_57 : 16|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_58 : 32|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_59 : 48|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+
+BO_ 915 BMSHVCell16: 8 HV
+ SG_ cell_hv_60 : 0|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_61 : 16|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_62 : 32|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_63 : 48|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+
+BO_ 916 BMSHVCell17: 8 HV
+ SG_ cell_hv_64 : 0|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_65 : 16|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_66 : 32|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_67 : 48|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+
+BO_ 917 BMSHVCell18: 8 HV
+ SG_ cell_hv_68 : 0|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_69 : 16|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_70 : 32|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_71 : 48|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+
+BO_ 918 BMSHVCell19: 8 HV
+ SG_ cell_hv_72 : 0|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_73 : 16|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_74 : 32|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_75 : 48|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+
+BO_ 919 BMSHVCell20: 8 HV
+ SG_ cell_hv_76 : 0|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_77 : 16|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_78 : 32|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_79 : 48|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+
+BO_ 920 BMSHVCell21: 8 HV
+ SG_ cell_hv_80 : 0|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_81 : 16|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_82 : 32|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_83 : 48|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+
+BO_ 921 BMSHVCell22: 8 HV
+ SG_ cell_hv_84 : 0|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_85 : 16|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_86 : 32|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_87 : 48|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+
+BO_ 922 BMSHVCell23: 8 HV
+ SG_ cell_hv_88 : 0|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_89 : 16|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_90 : 32|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_91 : 48|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+
+BO_ 923 BMSHVCell24: 8 HV
+ SG_ cell_hv_92 : 0|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_93 : 16|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_94 : 32|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_95 : 48|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+
+BO_ 924 BMSHVCell25: 8 HV
+ SG_ cell_hv_96 : 0|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_97 : 16|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_98 : 32|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_99 : 48|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+
+BO_ 925 BMSHVCell26: 8 HV
+ SG_ cell_hv_100 : 0|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_101 : 16|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_102 : 32|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_103 : 48|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+
+BO_ 926 BMSHVCell27: 8 HV
+ SG_ cell_hv_104 : 0|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_105 : 16|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_106 : 32|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_107 : 48|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+
+BO_ 927 BMSHVCell28: 8 HV
+ SG_ cell_hv_108 : 0|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_109 : 16|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_110 : 32|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_111 : 48|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+
+BO_ 928 BMSHVCell29: 8 HV
+ SG_ cell_hv_112 : 0|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_113 : 16|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_114 : 32|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_115 : 48|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+
+BO_ 929 BMSHVCell30: 8 HV
+ SG_ cell_hv_116 : 0|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_117 : 16|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_118 : 32|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_119 : 48|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+
+BO_ 930 BMSHVCell31: 8 HV
+ SG_ cell_hv_120 : 0|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_121 : 16|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_122 : 32|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_123 : 48|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+
+BO_ 931 BMSHVCell32: 8 HV
+ SG_ cell_hv_124 : 0|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_125 : 16|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_126 : 32|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_127 : 48|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+
+BO_ 932 BMSHVCell33: 8 HV
+ SG_ cell_hv_128 : 0|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_129 : 16|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_130 : 32|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+ SG_ cell_hv_131 : 48|16@1+ (0.1,0) [0|0] "mV" MCU, TCU
+
+BO_ 933 BMSHVTemps1: 8 HV
+ SG_ temp_hv_0 : 0|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_1 : 16|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_2 : 32|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_3 : 48|16@1+ (1,0) [0|65535] "C" MCU, TCU
+
+BO_ 934 BMSHVTemps2: 8 HV
+ SG_ temp_hv_4 : 0|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_5 : 16|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_6 : 32|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_7 : 48|16@1+ (1,0) [0|65535] "C" MCU, TCU
+
+BO_ 935 BMSHVTemps3: 8 HV
+ SG_ temp_hv_8 : 0|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_9 : 16|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_10 : 32|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_11 : 48|16@1+ (1,0) [0|65535] "C" MCU, TCU
+
+BO_ 936 BMSHVTemps4: 8 HV
+ SG_ temp_hv_12 : 0|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_13 : 16|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_14 : 32|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_15 : 48|16@1+ (1,0) [0|65535] "C" MCU, TCU
+
+BO_ 937 BMSHVTemps5: 8 HV
+ SG_ temp_hv_16 : 0|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_17 : 16|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_18 : 32|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_19 : 48|16@1+ (1,0) [0|65535] "C" MCU, TCU
+
+BO_ 938 BMSHVTemps6: 8 HV
+ SG_ temp_hv_20 : 0|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_21 : 16|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_22 : 32|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_23 : 48|16@1+ (1,0) [0|65535] "C" MCU, TCU
+
+BO_ 939 BMSHVTemps7: 8 HV
+ SG_ temp_hv_24 : 0|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_25 : 16|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_26 : 32|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_27 : 48|16@1+ (1,0) [0|65535] "C" MCU, TCU
+
+BO_ 940 BMSHVTemps8: 8 HV
+ SG_ temp_hv_28 : 0|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_29 : 16|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_30 : 32|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_31 : 48|16@1+ (1,0) [0|65535] "C" MCU, TCU
+
+BO_ 941 BMSHVTemps9: 8 HV
+ SG_ temp_hv_32 : 0|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_33 : 16|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_34 : 32|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_35 : 48|16@1+ (1,0) [0|65535] "C" MCU, TCU
+
+BO_ 942 BMSHVTemps10: 8 HV
+ SG_ temp_hv_36 : 0|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_37 : 16|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_38 : 32|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_39 : 48|16@1+ (1,0) [0|65535] "C" MCU, TCU
+
+BO_ 943 BMSHVTemps11: 8 HV
+ SG_ temp_hv_40 : 0|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_41 : 16|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_42 : 32|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_43 : 48|16@1+ (1,0) [0|65535] "C" MCU, TCU
+
+BO_ 944 BMSHVTemps12: 8 HV
+ SG_ temp_hv_44 : 0|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_45 : 16|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_46 : 32|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_47 : 48|16@1+ (1,0) [0|65535] "C" MCU, TCU
+
+BO_ 945 BMSHVTemps13: 8 HV
+ SG_ temp_hv_48 : 0|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_49 : 16|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_50 : 32|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_51 : 48|16@1+ (1,0) [0|65535] "C" MCU, TCU
+
+BO_ 946 BMSHVTemps14: 8 HV
+ SG_ temp_hv_52 : 0|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_53 : 16|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_54 : 32|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_55 : 48|16@1+ (1,0) [0|65535] "C" MCU, TCU
+
+BO_ 947 BMSHVTemps15: 8 HV
+ SG_ temp_hv_56 : 0|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_57 : 16|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_58 : 32|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_59 : 48|16@1+ (1,0) [0|65535] "C" MCU, TCU
+
+BO_ 948 BMSHVTemps16: 8 HV
+ SG_ temp_hv_60 : 0|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_61 : 16|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_62 : 32|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_63 : 48|16@1+ (1,0) [0|65535] "C" MCU, TCU
+
+BO_ 949 BMSHVTemps17: 8 HV
+ SG_ temp_hv_64 : 0|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_65 : 16|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_66 : 32|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_67 : 48|16@1+ (1,0) [0|65535] "C" MCU, TCU
+
+BO_ 950 BMSHVTemps18: 8 HV
+ SG_ temp_hv_68 : 0|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_69 : 16|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_70 : 32|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_71 : 48|16@1+ (1,0) [0|65535] "C" MCU, TCU
+
+BO_ 951 BMSHVTemps19: 8 HV
+ SG_ temp_hv_72 : 0|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_73 : 16|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_74 : 32|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_75 : 48|16@1+ (1,0) [0|65535] "C" MCU, TCU
+
+BO_ 952 BMSHVTemps20: 8 HV
+ SG_ temp_hv_76 : 0|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_77 : 16|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_78 : 32|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_79 : 48|16@1+ (1,0) [0|65535] "C" MCU, TCU
+
+BO_ 953 BMSHVTemps21: 8 HV
+ SG_ temp_hv_80 : 0|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_81 : 16|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_82 : 32|16@1+ (1,0) [0|65535] "C" MCU, TCU
+ SG_ temp_hv_83 : 48|16@1+ (1,0) [0|65535] "C" MCU, TCU
+
+BO_ 1024 BENDER_Reserved_0x400: 8 MCU
+ SG_ reserved_data : 0|64@1+ (1,0) [0|0] "" IMD
+
+BO_ 1025 BENDER_Reserved_0x401: 8 MCU
+ SG_ reserved_data : 0|64@1+ (1,0) [0|0] "" IMD
+
+BO_ 1040 BENDER_Reserved_Response_0x410: 8 IMD
+ SG_ reserved_data : 0|64@1+ (1,0) [0|0] "" MCU
+
+BO_ 1280 BENDER_Reserved_0x500: 8 MCU
+ SG_ reserved_data : 0|64@1+ (1,0) [0|0] "" IMD
+
+BO_ 1281 BENDER_Reserved_0x501: 8 MCU
+ SG_ reserved_data : 0|64@1+ (1,0) [0|0] "" IMD
+
+BO_ 1296 BENDER_Reserved_Response_0x510: 8 IMD
+ SG_ reserved_data : 0|64@1+ (1,0) [0|0] "" MCU
+
+BO_ 1409 SDOResponseSWA: 8 SWA
+ SG_ command_specifier : 0|8@1+ (1,0) [0|0] "" EMB
+ SG_ index M : 8|16@1+ (1,0) [0|0] "" EMB
+ SG_ sub_index : 24|8@1+ (1,0) [0|0] "" EMB
+ SG_ data : 32|32@1+ (1,0) [0|0] "" EMB
+ SG_ controlword           m24640 : 32|16@1+ (1,0) [0|0] "" EMB
+ SG_ statusword            m24641 : 32|16@1+ (1,0) [0|0] "" EMB
+ SG_ modes_of_operation    m24672 : 32|8@1- (1,0) [0|0] "" EMB
+ SG_ position_actual_value m24676 : 32|32@1- (1,0) [0|0] "inc" EMB
+ SG_ velocity_actual_value m24684 : 32|32@1- (1,0) [0|0] "rpm" EMB
+ SG_ current_actual_value_ex m12497 : 32|32@1- (1,0) [0|0] "mA" EMB
+ SG_ target_position       m24698 : 32|32@1- (1,0) [0|0] "inc" EMB
+
+BO_ 1425 T_SDO_RES: 8 RES
+
+BO_ 1537 SDORequestSWA: 8 EMB
+ SG_ command_specifier : 0|8@1+ (1,0) [0|0] "" SWA
+ SG_ index M : 8|16@1+ (1,0) [0|0] "" SWA
+ SG_ sub_index : 24|8@1+ (1,0) [0|0] "" SWA
+ SG_ data : 32|32@1+ (1,0) [0|0] "" SWA
+ SG_ controlword           m24640 : 32|16@1+ (1,0) [0|0] "" SWA
+ SG_ statusword            m24641 : 32|16@1+ (1,0) [0|0] "" SWA
+ SG_ modes_of_operation    m24672 : 32|8@1- (1,0) [0|0] "" SWA
+ SG_ position_actual_value m24676 : 32|32@1- (1,0) [0|0] "inc" SWA
+ SG_ velocity_actual_value m24684 : 32|32@1- (1,0) [0|0] "rpm" SWA
+ SG_ current_actual_value_ex m12497 : 32|32@1- (1,0) [0|0] "mA" SWA
+ SG_ target_position       m24698 : 32|32@1- (1,0) [0|0] "inc" SWA
+
+BO_ 1553 R_SDO_RES: 8 MCU
+ SG_ data : 0|64@1+ (1,0) [0|0] "" RES
+
+BO_ 1793 HBSWA: 1 SWA
+ SG_ on : 0|8@1+ (1,0) [0|0] "" MCU
+
+BO_ 1809 HBRES: 1 RES
+ SG_ on : 0|8@1+ (1,0) [0|0] "" MCU
+
+BO_ 2020 T_LSS_RES: 8 RES
+
+BO_ 2021 R_LSS_RES: 8 MCU
+ SG_ data : 0|64@1+ (1,0) [0|0] "" RES
+
+BO_TX_BU_ 500 : TCU, MCU;
+BO_TX_BU_ 501 : TCU, MCU;
+BO_TX_BU_ 502 : TCU, MCU;
+BO_TX_BU_ 503 : TCU, MCU;
+BO_TX_BU_ 504 : TCU, MCU;
+BO_TX_BU_ 505 : TCU, MCU;
+BO_TX_BU_ 507 : EMB, MCU;
+BO_TX_BU_ 508 : EMB, MCU;
+
+CM_ SG_ 1409 statusword "Use the mask provided in the signal VAL_ before comparing with other values.";
+CM_ BO_ 1024 "RESERVED - Bender Internal Diagnostics. DO NOT USE. Cyclic communication here risks overloading internal IMD communication, leading to device error states.";
+CM_ BO_ 1025 "RESERVED - Bender Internal Diagnostics (Default diagnostic address). DO NOT USE.";
+CM_ BO_ 1040 "RESERVED - Bender Internal Diagnostic Response. DO NOT USE.";
+CM_ BO_ 1280 "RESERVED - Bender Internal Diagnostics. DO NOT USE. Cyclic communication here risks overloading internal IMD communication, leading to device error states.";
+CM_ BO_ 1281 "RESERVED - Bender Internal Diagnostics (Default diagnostic address). DO NOT USE.";
+CM_ BO_ 1296 "RESERVED - Bender Internal Diagnostic Response. DO NOT USE.";
+
+
+SIG_VALTYPE_ 410 acc_x : 1;
+SIG_VALTYPE_ 410 acc_y : 1;
+SIG_VALTYPE_ 411 acc_z : 1;
+SIG_VALTYPE_ 411 omega_x : 1;
+SIG_VALTYPE_ 412 omega_y : 1;
+SIG_VALTYPE_ 412 omega_z : 1;
+SIG_VALTYPE_ 500 temp_tsac_r2d_min : 1;
+SIG_VALTYPE_ 500 temp_tsac_r2d_max : 1;
+SIG_VALTYPE_ 500 temp_tsac_lv_min : 1;
+SIG_VALTYPE_ 500 temp_tsac_lv_max : 1;
+SIG_VALTYPE_ 500 sum_factor_air_left : 1;
+SIG_VALTYPE_ 500 sum_factor_air_right : 1;
+SIG_VALTYPE_ 500 sum_factor_pump_left : 1;
+SIG_VALTYPE_ 500 sum_factor_pump_right : 1;
+SIG_VALTYPE_ 500 temp_motor_left_drone_fan_lv_min : 1;
+SIG_VALTYPE_ 500 temp_motor_left_drone_fan_lv_max : 1;
+SIG_VALTYPE_ 500 temp_inverter_left_drone_fan_lv_min : 1;
+SIG_VALTYPE_ 500 temp_inverter_left_drone_fan_lv_max : 1;
+SIG_VALTYPE_ 500 temp_motor_right_drone_fan_lv_min : 1;
+SIG_VALTYPE_ 500 temp_motor_right_drone_fan_lv_max : 1;
+SIG_VALTYPE_ 500 temp_inverter_right_drone_fan_lv_min : 1;
+SIG_VALTYPE_ 500 temp_inverter_right_drone_fan_lv_max : 1;
+SIG_VALTYPE_ 500 temp_motor_left_pump_lv_min : 1;
+SIG_VALTYPE_ 500 temp_motor_left_pump_lv_max : 1;
+SIG_VALTYPE_ 500 temp_inverter_left_pump_lv_min : 1;
+SIG_VALTYPE_ 500 temp_inverter_left_pump_lv_max : 1;
+SIG_VALTYPE_ 500 temp_motor_right_pump_lv_min : 1;
+SIG_VALTYPE_ 500 temp_motor_right_pump_lv_max : 1;
+SIG_VALTYPE_ 500 temp_inverter_right_pump_lv_min : 1;
+SIG_VALTYPE_ 500 temp_inverter_right_pump_lv_max : 1;
+SIG_VALTYPE_ 500 temp_embedded_left_drone_fan_lv_min : 1;
+SIG_VALTYPE_ 500 temp_embedded_left_drone_fan_lv_max : 1;
+SIG_VALTYPE_ 500 temp_embedded_left_pump_lv_min : 1;
+SIG_VALTYPE_ 500 temp_embedded_left_pump_lv_max : 1;
+SIG_VALTYPE_ 500 temp_motor_left_drone_fan_r2d_min : 1;
+SIG_VALTYPE_ 500 temp_motor_left_drone_fan_r2d_max : 1;
+SIG_VALTYPE_ 500 temp_inverter_left_drone_fan_r2d_min : 1;
+SIG_VALTYPE_ 500 temp_inverter_left_drone_fan_r2d_max : 1;
+SIG_VALTYPE_ 500 temp_motor_right_drone_fan_r2d_min : 1;
+SIG_VALTYPE_ 500 temp_motor_right_drone_fan_r2d_max : 1;
+SIG_VALTYPE_ 500 temp_inverter_right_drone_fan_r2d_min : 1;
+SIG_VALTYPE_ 500 temp_inverter_right_drone_fan_r2d_max : 1;
+SIG_VALTYPE_ 500 temp_motor_left_pump_r2d_min : 1;
+SIG_VALTYPE_ 500 temp_motor_left_pump_r2d_max : 1;
+SIG_VALTYPE_ 500 temp_inverter_left_pump_r2d_min : 1;
+SIG_VALTYPE_ 500 temp_inverter_left_pump_r2d_max : 1;
+SIG_VALTYPE_ 500 temp_motor_right_pump_r2d_min : 1;
+SIG_VALTYPE_ 500 temp_motor_right_pump_r2d_max : 1;
+SIG_VALTYPE_ 500 temp_inverter_right_pump_r2d_min : 1;
+SIG_VALTYPE_ 500 temp_inverter_right_pump_r2d_max : 1;
+SIG_VALTYPE_ 500 temp_embedded_left_drone_fan_r2d_min : 1;
+SIG_VALTYPE_ 500 temp_embedded_left_drone_fan_r2d_max : 1;
+SIG_VALTYPE_ 500 temp_embedded_left_pump_r2d_min : 1;
+SIG_VALTYPE_ 500 temp_embedded_left_pump_r2d_max : 1;
+SIG_VALTYPE_ 500 embedded_current_min : 1;
+SIG_VALTYPE_ 500 embedded_current_max : 1;
+SIG_VALTYPE_ 500 embedded_temp_min : 1;
+SIG_VALTYPE_ 500 embedded_temp_max : 1;
+SIG_VALTYPE_ 501 motor_max_torque : 1;
+SIG_VALTYPE_ 501 lim_pos_torque : 1;
+SIG_VALTYPE_ 501 lim_neg_torque : 1;
+SIG_VALTYPE_ 501 lim_rpm : 1;
+SIG_VALTYPE_ 504 tank_press_min : 1;
+SIG_VALTYPE_ 504 tank_press_max : 1;
+SIG_VALTYPE_ 504 brake_press_front : 1;
+SIG_VALTYPE_ 504 brake_press_rear : 1;
+SIG_VALTYPE_ 504 mult_plausib_front : 1;
+SIG_VALTYPE_ 504 mult_plausib_rear : 1;
+SIG_VALTYPE_ 505 over_voltage : 1;
+SIG_VALTYPE_ 505 under_voltage : 1;
+SIG_VALTYPE_ 505 over_temperature : 1;
+SIG_VALTYPE_ 505 under_temperature : 1;
+SIG_VALTYPE_ 505 balancing_voltage : 1;
+SIG_VALTYPE_ 507 dv_speed_limit_ms : 1;
+SIG_VALTYPE_ 507 max_pos_torque : 1;
+SIG_VALTYPE_ 507 max_regen_torque : 1;
+SIG_VALTYPE_ 507 max_regen_current : 1;
+SIG_VALTYPE_ 507 max_power_w : 1;
+SIG_VALTYPE_ 860 yrref : 1;
+SIG_VALTYPE_ 860 yawmomentrequest : 1;
+SIG_VALTYPE_ 861 cl_yaw_moment_request : 1;
+SIG_VALTYPE_ 862 vyms : 1;
+SIG_VALTYPE_ 862 ol_yaw_moment_request : 1;
+
+
+VAL_ 0 command 130 "reset_comunication" 129 "reset_node" 128 "pre_operational" 2 "stop" 1 "start";
+VAL_ 0 node_id 17 "RES" 1 "SWA" 0 "all";
+VAL_ 15 core0_error VCU_ERR_TRACE;
+VAL_ 15 core1_error VCU_ERR_TRACE;
+VAL_ 15 core2_error VCU_ERR_TRACE;
+VAL_ 20 requested_mission 8 "dv_trackdrive" 7 "dv_autocross" 6 "dv_skidpad" 5 "dv_acceleration" 4 "dv_ebs_test" 3 "dv_debug_inspection" 2 "dv_inspection" 1 "manual" 0 "none";
+VAL_ 34 status 3 "fault" 2 "none" 1 "close" 0 "open";
+VAL_ 55 r_iso_status 252 "estimated_during_startup" 253 "first_measured_during_startup" 254 "normal_operation" 255 "signal_not_valid" ;
+VAL_ 55 device_activity 0 "initialization" 1 "normal_operation" 2 "self_test" ;
+VAL_ 71 knob 2 "Right" 1 "Center" 0 "Left";
+VAL_ 80 request PEDAL_CALIB_REQ;
+VAL_ 81 pedal 3 "throttle_100" 2 "throttle_0" 1 "brake_200" 0 "brake_0";
+VAL_ 82 request PEDAL_CALIB_REQ;
+VAL_ 130 command TX_CONTROL_COMMAND;
+VAL_ 250 driver_m 1 "driverless" 0 "manual";
+VAL_ 250 mission_m MAN_MISSIONS;
+VAL_ 250 mission_dv DV_MISSIONS;
+VAL_ 270 mission_status 6 "stopped" 5 "error" 4 "finished" 3 "running" 2 "ready" 1 "not_ready";
+VAL_ 430 asb_ebs_state 1 "deactivated" 2 "initial_checkup_passed" 3 "activated";
+VAL_ 430 asb_redundancy_state 1 "deactivated" 2 "engaged" 3 "initial_checkup_passed";
+VAL_ 430 error 0 "okay" 1 "brake_failure" 2 "brake_inconsistency" 3 "asb_failure" 4 "can_failure" 5 "manual_mission_but_asb_not_deactivated" 6 "asms_not_activated" 7 "pneumatic_pressure_failure" 8 "watchdog_failure" 9 "flipflop_failure" 10 "asnode_didnt_open" 11 "asnode_didnt_close";
+VAL_ 440 ts_status 9 "discharge" 8 "R2D" 7 "RTDs" 6 "waiting_for_RTDs" 5 "TS_ready" 4 "precharge" 3 "waiting_for_precharge" 2 "booting" 1 "error" 0 "disabled";
+VAL_ 440 as_status 4 "finished" 3 "emergency" 2 "driving" 1 "ready" 0 "off";
+VAL_ 480 ivt_id_result_i 0 "vt_result_i";
+VAL_ 481 ivt_id_result_u1 1 "vt_result_u1";
+VAL_ 482 ivt_id_result_u2 2 "vt_result_u2";
+VAL_ 500 opcode OPCODES;
+VAL_ 500 var_id 0 "dbc_hash" 1 "send_asms" 2 "temp_tsac_r2d_min" 3 "temp_tsac_r2d_max" 4 "pwm_tsac_r2d_min" 5 "pwm_tsac_r2d_max" 6 "temp_tsac_lv_min" 7 "temp_tsac_lv_max" 8 "pwm_tsac_lv_min" 9 "pwm_tsac_lv_max" 10 "max_pwm_air_left" 11 "max_pwm_air_right" 12 "max_pwm_pump_left" 13 "max_pwm_pump_right" 14 "sum_factor_air_left" 15 "sum_factor_air_right" 16 "sum_factor_pump_left" 17 "sum_factor_pump_right" 18 "temp_motor_left_drone_fan_lv_min" 19 "temp_motor_left_drone_fan_lv_max" 20 "pwm_motor_left_drone_fan_lv_min" 21 "pwm_motor_left_drone_fan_lv_max" 22 "temp_inverter_left_drone_fan_lv_min" 23 "temp_inverter_left_drone_fan_lv_max" 24 "pwm_inverter_left_drone_fan_lv_min" 25 "pwm_inverter_left_drone_fan_lv_max" 26 "temp_motor_right_drone_fan_lv_min" 27 "temp_motor_right_drone_fan_lv_max" 28 "pwm_motor_right_drone_fan_lv_min" 29 "pwm_motor_right_drone_fan_lv_max" 30 "temp_inverter_right_drone_fan_lv_min" 31 "temp_inverter_right_drone_fan_lv_max" 32 "pwm_inverter_right_drone_fan_lv_min" 33 "pwm_inverter_right_drone_fan_lv_max" 34 "temp_motor_left_pump_lv_min" 35 "temp_motor_left_pump_lv_max" 36 "pwm_motor_left_pump_lv_min" 37 "pwm_motor_left_pump_lv_max" 38 "temp_inverter_left_pump_lv_min" 39 "temp_inverter_left_pump_lv_max" 40 "pwm_inverter_left_pump_lv_min" 41 "pwm_inverter_left_pump_lv_max" 42 "temp_motor_right_pump_lv_min" 43 "temp_motor_right_pump_lv_max" 44 "pwm_motor_right_pump_lv_min" 45 "pwm_motor_right_pump_lv_max" 46 "temp_inverter_right_pump_lv_min" 47 "temp_inverter_right_pump_lv_max" 48 "pwm_inverter_right_pump_lv_min" 49 "pwm_inverter_right_pump_lv_max" 50 "temp_embedded_left_drone_fan_lv_min" 51 "temp_embedded_left_drone_fan_lv_max" 52 "pwm_embedded_left_drone_fan_lv_min" 53 "pwm_embedded_left_drone_fan_lv_max" 54 "temp_embedded_left_pump_lv_min" 55 "temp_embedded_left_pump_lv_max" 56 "pwm_embedded_left_pump_lv_min" 57 "pwm_embedded_left_pump_lv_max" 58 "temp_motor_left_drone_fan_r2d_min" 59 "temp_motor_left_drone_fan_r2d_max" 60 "pwm_motor_left_drone_fan_r2d_min" 61 "pwm_motor_left_drone_fan_r2d_max" 62 "temp_inverter_left_drone_fan_r2d_min" 63 "temp_inverter_left_drone_fan_r2d_max" 64 "pwm_inverter_left_drone_fan_r2d_min" 65 "pwm_inverter_left_drone_fan_r2d_max" 66 "temp_motor_right_drone_fan_r2d_min" 67 "temp_motor_right_drone_fan_r2d_max" 68 "pwm_motor_right_drone_fan_r2d_min" 69 "pwm_motor_right_drone_fan_r2d_max" 70 "temp_inverter_right_drone_fan_r2d_min" 71 "temp_inverter_right_drone_fan_r2d_max" 72 "pwm_inverter_right_drone_fan_r2d_min" 73 "pwm_inverter_right_drone_fan_r2d_max" 74 "temp_motor_left_pump_r2d_min" 75 "temp_motor_left_pump_r2d_max" 76 "pwm_motor_left_pump_r2d_min" 77 "pwm_motor_left_pump_r2d_max" 78 "temp_inverter_left_pump_r2d_min" 79 "temp_inverter_left_pump_r2d_max" 80 "pwm_inverter_left_pump_r2d_min" 81 "pwm_inverter_left_pump_r2d_max" 82 "temp_motor_right_pump_r2d_min" 83 "temp_motor_right_pump_r2d_max" 84 "pwm_motor_right_pump_r2d_min" 85 "pwm_motor_right_pump_r2d_max" 86 "temp_inverter_right_pump_r2d_min" 87 "temp_inverter_right_pump_r2d_max" 88 "pwm_inverter_right_pump_r2d_min" 89 "pwm_inverter_right_pump_r2d_max" 90 "temp_embedded_left_drone_fan_r2d_min" 91 "temp_embedded_left_drone_fan_r2d_max" 92 "pwm_embedded_left_drone_fan_r2d_min" 93 "pwm_embedded_left_drone_fan_r2d_max" 94 "temp_embedded_left_pump_r2d_min" 95 "temp_embedded_left_pump_r2d_max" 96 "pwm_embedded_left_pump_r2d_min" 97 "pwm_embedded_left_pump_r2d_max" 98 "embedded_current_min" 99 "embedded_current_max" 100 "embedded_temp_min" 101 "embedded_temp_max" 102 "rain_cooling_mode" 103 "rain_test_mode" 104 "pump_left_use_esc" 105 "pump_right_use_esc" 106 "doesccalibrationonstartup" 107 "debug_sense";
+VAL_ 501 opcode OPCODES;
+VAL_ 501 var_id 0 "dbc_hash" 1 "is_pos_torque_allowed" 2 "is_neg_torque_allowed" 3 "motor_max_torque" 4 "motor_max_rpm" 5 "ms_to_rpm" 6 "lim_pos_torque" 7 "lim_neg_torque" 8 "lim_rpm" 9 "scs_active" 10 "scs_monitor_bmsLv" 11 "scs_monitor_bmsHv" 12 "scs_monitor_ebs" 13 "need_both_hydr_press" 14 "cxtrce" 15 "change_for_driver" 16 "change_for_mission" 17 "change_for_strat" 18 "current_param_set" 19 "current_m_mission" 20 "current_m_driver" 21 "current_m_strat" 22 "current_dv_mission" 23 "current_dv_strat" ;
+VAL_ 501 current_param_set 0 "sw" 1 "vd" 2 "cool" 3 "dv" 4 "daq";
+VAL_ 501 current_m_mission MAN_MISSIONS;
+VAL_ 501 current_dv_mission DV_MISSIONS;
+VAL_ 501 current_m_strat TV_STRAT;
+VAL_ 501 current_dv_strat TV_STRAT;
+VAL_ 501 current_m_driver HUMAN_DRIVERS;
+VAL_ 502 opcode OPCODES;
+VAL_ 502 var_id 0 "dbc_hash" 1 "staged_dirty_mask" 2 "staged_apps_1_adc_100" 3 "staged_apps_1_adc_0" 4 "staged_apps_2_adc_100" 5 "staged_apps_2_adc_0" 6 "staged_brake_adc_200" 7 "staged_brake_adc_0" 8 "staged_brake_split_adc_raw" 9 "calib_discard" 10 "staged_valid" 11 "calib_commit" 12 "persisted_apps_1_adc_100" 13 "persisted_apps_1_adc_0" 14 "persisted_apps_2_adc_100" 15 "persisted_apps_2_adc_0" 16 "persisted_brake_adc_200" 17 "persisted_brake_adc_0" 18 "persisted_brake_split_adc_raw" 19 "debug_sense_driver" 20 "debug_sense_temp" 21 "debug_sense_suspy" 22 "debug_sense_pneumatic_press" 23 "debug_hydraulic_press" 24 "staged_steering_c0" 25 "staged_steering_c1" 26 "staged_steering_c2" 27 "staged_steering_c3" 28 "staged_steering_backlash_offset" 29 "steering_staged_valid" 30 "steering_discard" 31 "steering_commit" 32 "persisted_steering_c0" 33 "persisted_steering_c1" 34 "persisted_steering_c2" 35 "persisted_steering_c3" 36 "persisted_steering_backlash_offset";
+VAL_ 503 opcode OPCODES;
+VAL_ 503 var_id 0 "dbc_hash" 1 "debug_sense_temp" 2 "debug_sense_suspy" 3 "debug_hydraulic_press";
+VAL_ 504 opcode OPCODES;
+VAL_ 504 var_id 0 "dbc_hash" 1 "tank_press_min" 2 "tank_press_max" 3 "brake_press_front" 4 "brake_press_rear" 5 "mult_plausib_front" 6 "mult_plausib_rear";
+VAL_ 505 opcode OPCODES;
+VAL_ 505 var_id 0 "dbc_hash" 1 "over_voltage" 2 "under_voltage" 3 "over_temperature" 4 "under_temperature" 5 "balancing_voltage" 6 "balancing_on" 7 "display_all_values";
+VAL_ 506 opcode OPCODES;
+VAL_ 506 var_id 0 "dbc_hash" 1 "d_offset_throttle_0" 2 "d_offset_throttle_100" 3 "d_offset_brake_0" 5 "d_offset_brake_100" ;
+VAL_ 507 opcode OPCODES;
+VAL_ 507 var_id 0 "dbc_hash" 1 "dv_speed_limit_ms" 2 "tv_on" 3 "tc_strat" 4 "max_pos_torque" 5 "max_regen_torque" 6 "max_regen_current" 7 "max_power_w" 8 "embdv_always_on" ;
+VAL_ 508 opcode OPCODES;
+VAL_ 508 var_id 0 "dbc_hash" 1 "reset" 2 "dms_world_mu" 3 "m_torque_mapping" 4 "d_throttle_map_exp" 5 "d_brake_map_exp" 6 "ms_t_max" 7 "ms_pe_lim" 8 "dms_acc_t_rep" 9 "ms_reg_i_max" 10 "ms_reg_t_max" 11 "d_brake_t_rep" 12 "dm_yaw_moment_limit" 13 "dms_target_ug" 14 "ms_ymc_disable_at_high_speed" 15 "ms_tc_strat" 16 "der_enabled" 17 "v_cell_lim" 18 "v_cell_lim_max" 19 "ms_tv_enabled" 20 "ms_regen_active" 21 "ms_tc_mult" ;
+VAL_ 508 reset 0 "idle" 1 "reset_to_fallback";
+VAL_ 525 FilterType 1 "FIR" 0 "MAVG" ;
+VAL_ 525 CurrentRegOnOff 1 "ON" 0 "OFF" ;
+VAL_ 525 FilerON 1 "ON" 0 "OFF" ;
+VAL_ 530 valves_powered 0 "NotPowered" 1 "Powered";
+VAL_ 560 strat TV_STRAT;
+VAL_ 1537 command_specifier 34 "download_request" 35 "download_request_4_bytes" 39 "download_request_3_bytes" 43 "download_request_2_bytes" 47 "download_request_1_byte" 64 "upload_request" 128 "abort" ;
+VAL_ 1409 command_specifier 96 "download_response" 66 "upload_response" 67 "upload_response_4_bytes" 71 "upload_response_3_bytes" 75 "upload_response_2_bytes" 79 "upload_response_1_byte" 128 "abort" ;
+VAL_ 1537 index 24640 "controlword" 24641 "statusword" 24672 "modes_of_operation" 24676 "position_actual_value" 24684 "velocity_actual_value" 24698 "target_position" 12497 "current_actual_value_ex" ;
+VAL_ 1409 index 24640 "controlword" 24641 "statusword" 24672 "modes_of_operation" 24676 "position_actual_value" 24684 "velocity_actual_value" 24698 "target_position" 12497 "current_actual_value_ex" ;VAL_ 1537 modes_of_operation 1 "profile_position_mode" 3 "profile_velocity_mode" 6 "homing_mode" 8 "cyclic_synchronous_position_mode" 9 "cyclic_synchronous_velocity_mode" 10 "cyclic_synchronous_torque_mode" ;
+VAL_ 1409 modes_of_operation 1 "profile_position_mode" 3 "profile_velocity_mode" 6 "homing_mode" 8 "cyclic_synchronous_position_mode" 9 "cyclic_synchronous_velocity_mode" 10 "cyclic_synchronous_torque_mode" ;
+VAL_ 1537 statusword 111 "mask" 0 "not_ready_to_switch_on" 64 "switch_on_disabled" 33 "ready_to_switch_on" 35 "switched_on" 39 "operation_enabled" 7 "quick_stop_active" 15 "fault_reaction_active" 8 "fault" ;
+VAL_ 1409 statusword 111 "mask" 0 "not_ready_to_switch_on" 64 "switch_on_disabled" 33 "ready_to_switch_on" 35 "switched_on" 39 "operation_enabled" 7 "quick_stop_active" 15 "fault_reaction_active" 8 "fault" ;
+VAL_ 1537 controlword 6 "shutdown" 7 "switch_on" 15 "switch_on_enable_operation" 0 "disable_voltage" 2 "quick_stop" 7 "disable_operation" 15 "enable_operation" 128 "fault_reset" ;
+VAL_ 1409 controlword 6 "shutdown" 7 "switch_on" 15 "switch_on_enable_operation" 0 "disable_voltage" 2 "quick_stop" 7 "disable_operation" 15 "enable_operation" 128 "fault_reset" ;
+
+SG_MUL_VAL_ 250 mission_m driver_m 0-0;
+SG_MUL_VAL_ 250 mission_dv driver_m 1-1;
+
+BA_DEF_ BO_ "GenMsgSendType" ENUM "Cyclic", "OnChange", "NoMsgSendType";
+BA_DEF_ BO_ "GenMsgCycleTime" INT 0 65535;
+
+BA_ "GenMsgSendType" BO_ 0 1;
+BA_ "GenMsgSendType" BO_ 10 2;
+BA_ "GenMsgSendType" BO_ 11 2;
+BA_ "GenMsgSendType" BO_ 15 2;
+BA_ "GenMsgSendType" BO_ 20 1;
+BA_ "GenMsgSendType" BO_ 30 1;
+BA_ "GenMsgSendType" BO_ 31 1;
+BA_ "GenMsgSendType" BO_ 32 1;
+BA_ "GenMsgSendType" BO_ 33 1;
+BA_ "GenMsgSendType" BO_ 34 1;
+BA_ "GenMsgSendType" BO_ 40 1;
+BA_ "GenMsgSendType" BO_ 41 1;
+BA_ "GenMsgSendType" BO_ 42 2;
+BA_ "GenMsgSendType" BO_ 43 2;
+BA_ "GenMsgSendType" BO_ 44 2;
+BA_ "GenMsgSendType" BO_ 45 2;
+BA_ "GenMsgSendType" BO_ 50 1;
+BA_ "GenMsgSendType" BO_ 60 1;
+BA_ "GenMsgSendType" BO_ 61 1;
+BA_ "GenMsgSendType" BO_ 70 1;
+BA_ "GenMsgSendType" BO_ 71 1;
+BA_ "GenMsgSendType" BO_ 80 2;
+BA_ "GenMsgSendType" BO_ 81 1;
+BA_ "GenMsgSendType" BO_ 82 2;
+BA_ "GenMsgSendType" BO_ 90 1;
+BA_ "GenMsgSendType" BO_ 100 1;
+BA_ "GenMsgSendType" BO_ 110 2;
+BA_ "GenMsgSendType" BO_ 111 2;
+BA_ "GenMsgSendType" BO_ 112 2;
+BA_ "GenMsgSendType" BO_ 113 2;
+BA_ "GenMsgSendType" BO_ 114 2;
+BA_ "GenMsgSendType" BO_ 120 2;
+BA_ "GenMsgSendType" BO_ 121 2;
+BA_ "GenMsgSendType" BO_ 122 2;
+BA_ "GenMsgSendType" BO_ 123 2;
+BA_ "GenMsgSendType" BO_ 124 2;
+BA_ "GenMsgSendType" BO_ 130 2;
+
+BA_ "GenMsgSendType" BO_ 250 0;
+BA_ "GenMsgSendType" BO_ 260 1;
+BA_ "GenMsgSendType" BO_ 270 0;
+BA_ "GenMsgSendType" BO_ 271 2;
+BA_ "GenMsgSendType" BO_ 272 2;
+BA_ "GenMsgSendType" BO_ 280 0;
+BA_ "GenMsgSendType" BO_ 307 2;
+BA_ "GenMsgSendType" BO_ 308 2;
+BA_ "GenMsgSendType" BO_ 401 0;
+BA_ "GenMsgSendType" BO_ 410 0;
+BA_ "GenMsgSendType" BO_ 411 0;
+BA_ "GenMsgSendType" BO_ 412 0;
+BA_ "GenMsgSendType" BO_ 420 0;
+BA_ "GenMsgSendType" BO_ 430 0;
+BA_ "GenMsgSendType" BO_ 440 0;
+BA_ "GenMsgSendType" BO_ 441 2;
+BA_ "GenMsgSendType" BO_ 450 0;
+BA_ "GenMsgSendType" BO_ 460 0;
+BA_ "GenMsgSendType" BO_ 470 0;
+BA_ "GenMsgSendType" BO_ 471 0;
+BA_ "GenMsgSendType" BO_ 480 0;
+BA_ "GenMsgSendType" BO_ 481 0;
+BA_ "GenMsgSendType" BO_ 482 0;
+
+BA_ "GenMsgSendType" BO_ 500 1;
+BA_ "GenMsgSendType" BO_ 501 1;
+BA_ "GenMsgSendType" BO_ 502 1;
+BA_ "GenMsgSendType" BO_ 503 1;
+BA_ "GenMsgSendType" BO_ 504 1;
+BA_ "GenMsgSendType" BO_ 505 1;
+BA_ "GenMsgSendType" BO_ 506 1;
+BA_ "GenMsgSendType" BO_ 507 1;
+BA_ "GenMsgSendType" BO_ 508 1;
+BA_ "GenMsgSendType" BO_ 520 1;
+BA_ "GenMsgSendType" BO_ 521 1;
+BA_ "GenMsgSendType" BO_ 522 1;
+BA_ "GenMsgSendType" BO_ 523 1;
+BA_ "GenMsgSendType" BO_ 530 0;
+BA_ "GenMsgSendType" BO_ 531 0;
+BA_ "GenMsgSendType" BO_ 532 0;
+BA_ "GenMsgSendType" BO_ 535 0;
+BA_ "GenMsgSendType" BO_ 540 0;
+BA_ "GenMsgSendType" BO_ 541 0;
+BA_ "GenMsgSendType" BO_ 542 0;
+BA_ "GenMsgSendType" BO_ 544 0;
+BA_ "GenMsgSendType" BO_ 545 0;
+BA_ "GenMsgSendType" BO_ 550 0;
+BA_ "GenMsgSendType" BO_ 551 0;
+BA_ "GenMsgSendType" BO_ 552 0;
+BA_ "GenMsgSendType" BO_ 553 0;
+BA_ "GenMsgSendType" BO_ 560 0;
+BA_ "GenMsgSendType" BO_ 740 0;
+BA_ "GenMsgSendType" BO_ 741 0;
+
+BA_ "GenMsgSendType" BO_ 750 0;
+BA_ "GenMsgSendType" BO_ 751 0;
+BA_ "GenMsgSendType" BO_ 752 0;
+BA_ "GenMsgSendType" BO_ 753 0;
+BA_ "GenMsgSendType" BO_ 754 0;
+BA_ "GenMsgSendType" BO_ 755 0;
+BA_ "GenMsgSendType" BO_ 756 0;
+BA_ "GenMsgSendType" BO_ 760 0;
+BA_ "GenMsgSendType" BO_ 761 0;
+BA_ "GenMsgSendType" BO_ 762 0;
+BA_ "GenMsgSendType" BO_ 763 0;
+BA_ "GenMsgSendType" BO_ 764 0;
+BA_ "GenMsgSendType" BO_ 770 0;
+BA_ "GenMsgSendType" BO_ 771 0;
+BA_ "GenMsgSendType" BO_ 772 0;
+BA_ "GenMsgSendType" BO_ 773 0;
+BA_ "GenMsgSendType" BO_ 774 0;
+BA_ "GenMsgSendType" BO_ 775 0;
+BA_ "GenMsgSendType" BO_ 780 0;
+BA_ "GenMsgSendType" BO_ 790 0;
+BA_ "GenMsgSendType" BO_ 791 0;
+BA_ "GenMsgSendType" BO_ 800 0;
+BA_ "GenMsgSendType" BO_ 810 2;
+BA_ "GenMsgSendType" BO_ 820 2;
+BA_ "GenMsgSendType" BO_ 821 2;
+BA_ "GenMsgSendType" BO_ 822 2;
+BA_ "GenMsgSendType" BO_ 830 2;
+BA_ "GenMsgSendType" BO_ 850 2;
+BA_ "GenMsgSendType" BO_ 855 2;
+BA_ "GenMsgSendType" BO_ 900 0;
+BA_ "GenMsgSendType" BO_ 901 0;
+BA_ "GenMsgSendType" BO_ 902 0;
+BA_ "GenMsgSendType" BO_ 903 0;
+BA_ "GenMsgSendType" BO_ 904 0;
+BA_ "GenMsgSendType" BO_ 905 0;
+BA_ "GenMsgSendType" BO_ 906 0;
+BA_ "GenMsgSendType" BO_ 907 0;
+BA_ "GenMsgSendType" BO_ 908 0;
+BA_ "GenMsgSendType" BO_ 909 0;
+BA_ "GenMsgSendType" BO_ 910 0;
+BA_ "GenMsgSendType" BO_ 911 0;
+BA_ "GenMsgSendType" BO_ 912 0;
+BA_ "GenMsgSendType" BO_ 913 0;
+BA_ "GenMsgSendType" BO_ 914 0;
+BA_ "GenMsgSendType" BO_ 915 0;
+BA_ "GenMsgSendType" BO_ 916 0;
+BA_ "GenMsgSendType" BO_ 917 0;
+BA_ "GenMsgSendType" BO_ 918 0;
+BA_ "GenMsgSendType" BO_ 919 0;
+BA_ "GenMsgSendType" BO_ 920 0;
+BA_ "GenMsgSendType" BO_ 921 0;
+BA_ "GenMsgSendType" BO_ 922 0;
+BA_ "GenMsgSendType" BO_ 923 0;
+BA_ "GenMsgSendType" BO_ 924 0;
+BA_ "GenMsgSendType" BO_ 925 0;
+BA_ "GenMsgSendType" BO_ 926 0;
+BA_ "GenMsgSendType" BO_ 927 0;
+BA_ "GenMsgSendType" BO_ 928 0;
+BA_ "GenMsgSendType" BO_ 929 0;
+BA_ "GenMsgSendType" BO_ 930 0;
+BA_ "GenMsgSendType" BO_ 931 0;
+BA_ "GenMsgSendType" BO_ 932 0;
+BA_ "GenMsgSendType" BO_ 933 0;
+BA_ "GenMsgSendType" BO_ 934 0;
+BA_ "GenMsgSendType" BO_ 935 0;
+BA_ "GenMsgSendType" BO_ 936 0;
+BA_ "GenMsgSendType" BO_ 937 0;
+BA_ "GenMsgSendType" BO_ 938 0;
+BA_ "GenMsgSendType" BO_ 939 0;
+BA_ "GenMsgSendType" BO_ 940 0;
+BA_ "GenMsgSendType" BO_ 941 0;
+BA_ "GenMsgSendType" BO_ 942 0;
+BA_ "GenMsgSendType" BO_ 943 0;
+BA_ "GenMsgSendType" BO_ 944 0;
+BA_ "GenMsgSendType" BO_ 945 0;
+BA_ "GenMsgSendType" BO_ 946 0;
+BA_ "GenMsgSendType" BO_ 947 0;
+BA_ "GenMsgSendType" BO_ 948 0;
+BA_ "GenMsgSendType" BO_ 949 0;
+BA_ "GenMsgSendType" BO_ 950 0;
+BA_ "GenMsgSendType" BO_ 951 0;
+BA_ "GenMsgSendType" BO_ 952 0;
+BA_ "GenMsgSendType" BO_ 953 0;
+BA_ "GenMsgSendType" BO_ 1409 2;
+BA_ "GenMsgSendType" BO_ 1537 2;
+BA_ "GenMsgSendType" BO_ 1793 1;
+
+
+BA_ "GenMsgCycleTime" BO_ 250 100;
+BA_ "GenMsgCycleTime" BO_ 270 100;
+BA_ "GenMsgCycleTime" BO_ 280 100;
+BA_ "GenMsgCycleTime" BO_ 401 30;
+BA_ "GenMsgCycleTime" BO_ 410 10;
+BA_ "GenMsgCycleTime" BO_ 411 10;
+BA_ "GenMsgCycleTime" BO_ 412 10;
+BA_ "GenMsgCycleTime" BO_ 420 5;
+BA_ "GenMsgCycleTime" BO_ 430 5;
+BA_ "GenMsgCycleTime" BO_ 440 5;
+BA_ "GenMsgCycleTime" BO_ 450 5;
+BA_ "GenMsgCycleTime" BO_ 460 5;
+BA_ "GenMsgCycleTime" BO_ 470 5;
+BA_ "GenMsgCycleTime" BO_ 471 5;
+BA_ "GenMsgCycleTime" BO_ 480 2;
+BA_ "GenMsgCycleTime" BO_ 481 2;
+BA_ "GenMsgCycleTime" BO_ 482 100;
+
+BA_ "GenMsgCycleTime" BO_ 530 100;
+BA_ "GenMsgCycleTime" BO_ 531 100;
+BA_ "GenMsgCycleTime" BO_ 532 100;
+BA_ "GenMsgCycleTime" BO_ 540 100;
+BA_ "GenMsgCycleTime" BO_ 541 100;
+BA_ "GenMsgCycleTime" BO_ 542 100;
+BA_ "GenMsgCycleTime" BO_ 544 100;
+BA_ "GenMsgCycleTime" BO_ 545 100;
+BA_ "GenMsgCycleTime" BO_ 550 100;
+BA_ "GenMsgCycleTime" BO_ 551 100;
+BA_ "GenMsgCycleTime" BO_ 552 100;
+BA_ "GenMsgCycleTime" BO_ 553 100;
+BA_ "GenMsgCycleTime" BO_ 560 100;
+BA_ "GenMsgCycleTime" BO_ 740 100;
+BA_ "GenMsgCycleTime" BO_ 741 100;
+
+BA_ "GenMsgCycleTime" BO_ 750 10;
+BA_ "GenMsgCycleTime" BO_ 751 10;
+BA_ "GenMsgCycleTime" BO_ 752 10;
+BA_ "GenMsgCycleTime" BO_ 753 10;
+BA_ "GenMsgCycleTime" BO_ 754 10;
+BA_ "GenMsgCycleTime" BO_ 755 10;
+BA_ "GenMsgCycleTime" BO_ 756 10;
+BA_ "GenMsgCycleTime" BO_ 760 10;
+BA_ "GenMsgCycleTime" BO_ 761 10;
+BA_ "GenMsgCycleTime" BO_ 762 10;
+BA_ "GenMsgCycleTime" BO_ 763 10;
+BA_ "GenMsgCycleTime" BO_ 764 10;
+BA_ "GenMsgCycleTime" BO_ 770 5;
+BA_ "GenMsgCycleTime" BO_ 771 5;
+BA_ "GenMsgCycleTime" BO_ 772 5;
+BA_ "GenMsgCycleTime" BO_ 773 5;
+BA_ "GenMsgCycleTime" BO_ 774 5;
+BA_ "GenMsgCycleTime" BO_ 775 5;
+BA_ "GenMsgCycleTime" BO_ 780 5;
+BA_ "GenMsgCycleTime" BO_ 790 5;
+BA_ "GenMsgCycleTime" BO_ 791 5;
+BA_ "GenMsgCycleTime" BO_ 800 5;
+BA_ "GenMsgCycleTime" BO_ 900 100;
+BA_ "GenMsgCycleTime" BO_ 901 100;
+BA_ "GenMsgCycleTime" BO_ 902 100;
+BA_ "GenMsgCycleTime" BO_ 903 100;
+BA_ "GenMsgCycleTime" BO_ 904 100;
+BA_ "GenMsgCycleTime" BO_ 905 100;
+BA_ "GenMsgCycleTime" BO_ 906 100;
+BA_ "GenMsgCycleTime" BO_ 907 100;
+BA_ "GenMsgCycleTime" BO_ 908 100;
+BA_ "GenMsgCycleTime" BO_ 909 100;
+BA_ "GenMsgCycleTime" BO_ 910 100;
+BA_ "GenMsgCycleTime" BO_ 911 100;
+BA_ "GenMsgCycleTime" BO_ 912 100;
+BA_ "GenMsgCycleTime" BO_ 913 100;
+BA_ "GenMsgCycleTime" BO_ 914 100;
+BA_ "GenMsgCycleTime" BO_ 915 100;
+BA_ "GenMsgCycleTime" BO_ 916 100;
+BA_ "GenMsgCycleTime" BO_ 917 100;
+BA_ "GenMsgCycleTime" BO_ 918 100;
+BA_ "GenMsgCycleTime" BO_ 919 100;
+BA_ "GenMsgCycleTime" BO_ 920 100;
+BA_ "GenMsgCycleTime" BO_ 921 100;
+BA_ "GenMsgCycleTime" BO_ 922 100;
+BA_ "GenMsgCycleTime" BO_ 923 100;
+BA_ "GenMsgCycleTime" BO_ 924 100;
+BA_ "GenMsgCycleTime" BO_ 925 100;
+BA_ "GenMsgCycleTime" BO_ 926 100;
+BA_ "GenMsgCycleTime" BO_ 927 100;
+BA_ "GenMsgCycleTime" BO_ 928 100;
+BA_ "GenMsgCycleTime" BO_ 929 100;
+BA_ "GenMsgCycleTime" BO_ 930 100;
+BA_ "GenMsgCycleTime" BO_ 931 100;
+BA_ "GenMsgCycleTime" BO_ 932 100;
+BA_ "GenMsgCycleTime" BO_ 933 500;
+BA_ "GenMsgCycleTime" BO_ 934 500;
+BA_ "GenMsgCycleTime" BO_ 935 500;
+BA_ "GenMsgCycleTime" BO_ 936 500;
+BA_ "GenMsgCycleTime" BO_ 937 500;
+BA_ "GenMsgCycleTime" BO_ 938 500;
+BA_ "GenMsgCycleTime" BO_ 939 500;
+BA_ "GenMsgCycleTime" BO_ 940 500;
+BA_ "GenMsgCycleTime" BO_ 941 500;
+BA_ "GenMsgCycleTime" BO_ 942 500;
+BA_ "GenMsgCycleTime" BO_ 943 500;
+BA_ "GenMsgCycleTime" BO_ 944 500;
+BA_ "GenMsgCycleTime" BO_ 945 500;
+BA_ "GenMsgCycleTime" BO_ 946 500;
+BA_ "GenMsgCycleTime" BO_ 947 500;
+BA_ "GenMsgCycleTime" BO_ 948 500;
+BA_ "GenMsgCycleTime" BO_ 949 500;
+BA_ "GenMsgCycleTime" BO_ 950 500;
+BA_ "GenMsgCycleTime" BO_ 951 500;
+BA_ "GenMsgCycleTime" BO_ 952 500;
+BA_ "GenMsgCycleTime" BO_ 953 500;
