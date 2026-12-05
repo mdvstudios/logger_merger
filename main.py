@@ -19,7 +19,7 @@ if not folder_path:
 
 #seleziona il file can1.dbc
 dbc_can1 = filedialog.askopenfilename(
-    title="2/3 - Seleziona il file DBC per CAN 1",
+    title="Seleziona il file DBC per CAN 1",
     filetypes=[("DBC files", "*.dbc"), ("All files", "*.*")]
 )
 if not dbc_can1:
@@ -28,7 +28,7 @@ if not dbc_can1:
 
 #seleziona il file can2.dbc
 dbc_can2 = filedialog.askopenfilename(
-    title="3/3 - Seleziona il file DBC per CAN 2",
+    title="Seleziona il file DBC per CAN 2",
     filetypes=[("DBC files", "*.dbc"), ("All files", "*.*")]
 )
 if not dbc_can2:
@@ -42,7 +42,7 @@ def estrai_timestamp_nome(filepath):
     return (0, match.group(1), name) if match else (1, name, name)
 
 files = sorted(glob.glob(os.path.join(folder_path, "*.mf4")), key=estrai_timestamp_nome)
-output_filename = "sessione_completa_can1_can2.mf4"
+output_filename = "bus-logged.mf4"
 output_path = os.path.join(folder_path, output_filename)
 files = [f for f in files if os.path.basename(f) != output_filename]
 
@@ -50,7 +50,7 @@ if not files:
     print("Nessun file .mf4 trovato nella cartella.")
     exit()
 
-print(f"Trovati {len(files)} file. Avvio decodifica e riallineamento...")
+print(f"Trovati {len(files)} file. Avvio decodifica")
 
 database_files = {
     "CAN": [
@@ -117,7 +117,7 @@ for i, f in enumerate(files):
     decoded_mdf.close()
 
     if not file_signals:
-        print(f"  -> Nessun segnale estratto da {os.path.basename(f)}.")
+        print(f"Nessun segnale estratto da {os.path.basename(f)}.")
         continue
 
     file_duration = file_max_ts - file_min_ts
