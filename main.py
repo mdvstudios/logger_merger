@@ -11,13 +11,18 @@ root = tk.Tk()
 root.withdraw()
 root.attributes("-topmost", True)
 
-#seleziona la cartella con i file di log
-folder_path = filedialog.askdirectory(title="Seleziona la cartella con i file MF4 grezzi")
-if not folder_path:
+#seleziona 1 o più file log
+selected_files = filedialog.askopenfilenames(
+    title="Seleziona uno o più file MF4 grezzi",
+    filetypes=[("MDF4 files", "*.mf4"), ("All files", "*.*")]
+)
+if not selected_files:
     print("Operazione annullata.")
     exit()
 
-#seleziona il file can1.dbc
+folder_path = os.path.dirname(selected_files[0])
+
+# seleziona il file can1.dbc
 dbc_can1 = filedialog.askopenfilename(
     title="Seleziona il file DBC per CAN 1",
     filetypes=[("DBC files", "*.dbc"), ("All files", "*.*")]
@@ -26,7 +31,7 @@ if not dbc_can1:
     print("Operazione annullata.")
     exit()
 
-#seleziona il file can2.dbc
+# seleziona il file can2.dbc
 dbc_can2 = filedialog.askopenfilename(
     title="Seleziona il file DBC per CAN 2",
     filetypes=[("DBC files", "*.dbc"), ("All files", "*.*")]
@@ -35,19 +40,21 @@ if not dbc_can2:
     print("Operazione annullata.")
     exit()
 
-#serve per estrarre la data sodi non segue l'ordine alfabetico ma quello cronologico
+# serve per estrarre la data così non segue l'ordine alfabetico ma quello cronologico
 def estrai_timestamp_nome(filepath):
     name = os.path.basename(filepath)
     match = re.search(r"(\d{4}-\d{2}-\d{2}_\d{2}-\d{2}-\d{2})", name)
     return (0, match.group(1), name) if match else (1, name, name)
 
-files = sorted(glob.glob(os.path.join(folder_path, "*.mf4")), key=estrai_timestamp_nome)
 output_filename = "bus-logged.mf4"
 output_path = os.path.join(folder_path, output_filename)
-files = [f for f in files if os.path.basename(f) != output_filename]
+files = sorted(
+    [f for f in selected_files if os.path.basename(f) != output_filename],
+    key=estrai_timestamp_nome
+)
 
 if not files:
-    print("Nessun file .mf4 trovato nella cartella.")
+    print("Nessun file .mf4 valido selezionato.")
     exit()
 
 print(f"Trovati {len(files)} file. Avvio decodifica")
@@ -63,7 +70,7 @@ merged_channels = {}
 global_time_offset = 0.0
 
 for i, f in enumerate(files):
-    print(f"[{i+1}/{len(files)}] Decodifica CAN1+CAN2: {os.path.basename(f)}")
+    print(f"[{i+1}/{len(files)}] Decodifica CAN1 e CAN2: {os.path.basename(f)}")
     raw_mdf = MDF(f)
     
     decoded_mdf = raw_mdf.extract_bus_logging(database_files=database_files)
@@ -175,11 +182,10 @@ for (acq_name, group_label), sig_list in signals_by_group.items():
         comment=group_label
     )
 
-#il comando compression=2 serve per aggiunge la compressio che non mi ricordo come si chiama
 final_mdf.save(output_path, compression=2, overwrite=True)
 final_mdf.close()
 
-print(f"Fatto! File salvato in: {output_path}")
+print(f"File salvato in: {output_path}")
 if os.name == "nt":
     os.startfile(folder_path)
 else:
